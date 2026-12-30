@@ -493,8 +493,8 @@ const vistas = {
   mio: () => miPerfil() + BTN_SOL,
   cam: () => `<h1>${S.admin ? 'Avisos' : 'Mis solicitudes'}</h1>` + (S.admin ? pendientes().map(x => `<p><b>${esc(nombre(x.persona))}: disponibilidad permanente</b><br>${esc(x.nota)}</p>${resumenDias(x)}<p>${boton('apro', 'Aprobar', x.id)} ${boton('nega', 'Rechazar', x.id)}</p>`).join('') : '') + (S.admin ? porPagar().map(pagoHTML).join('') : '') + (S.solicitudes.map(solicitudHTML).join('') || (S.admin ? (porPagar().length || pendientes().length ? '' : '<p>No hay avisos.</p>') : '<p>No hay solicitudes.</p>')),
   res: () => {
-    const esBaja = r => !S.personas.find(p => p.id === r.id).activo, bajas = S.resumen.filter(esBaja);
-    return `<h1>Equipo</h1>` + fichasNuevas() + `<p><small>💰 por pagar hoy o atrasado, 📩 solicitud, ☕ canje, 🔴 sanción</small></p>` + S.resumen.filter(r => !esBaja(r)).map(tarjeta).join('') + `<p>${boton('alta', 'Agregar persona')}</p>` +
+    const lista = S.resumen.filter(r => !esInvitado(S.personas.find(p => p.id === r.id))), esBaja = r => !S.personas.find(p => p.id === r.id).activo, bajas = lista.filter(esBaja);
+    return `<h1>Equipo</h1>` + fichasNuevas() + `<p><small>💰 por pagar hoy o atrasado, 📩 solicitud, ☕ canje, 🔴 sanción</small></p>` + lista.filter(r => !esBaja(r)).map(tarjeta).join('') + `<p>${boton('alta', 'Agregar persona')}</p>` +
       (bajas.length ? `<details data-id="historial" ${abiertos.has('historial') ? 'open' : ''}><summary><b>Historial (${bajas.length})</b>${bajas.some(r => debe(r).length) ? ' 💰' : ''}</summary>${bajas.map(tarjeta).join('')}</details>` : '');
   }
 };
