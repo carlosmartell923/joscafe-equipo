@@ -94,7 +94,34 @@ async function api(a, d = {}) {
   catch { throw Object.assign(Error('Sin conexión.'), {red: true}); }
   if (r.error) throw Error(r.error);
   r.hora = new Date().toLocaleTimeString('es-MX', {hour: '2-digit', minute: '2-digit'});
+  if (r.yo && yo) guardarCopia(r);
   return r;
+}
+// Copia de lo último visto, para abrir al instante. Sin PIN ni fichas
+const llave = () => yo?.enlace || (yo?.id ? yo.id + ':' + yo.pin : '');
+function guardarCopia(r) {
+  const c = {...r, fichas: [], resumen: (r.resumen || []).map(({pin, ...x}) => x), mi: r.mi && {...r.mi, ficha: null}};
+  delete c.enlaces;
+  try { localStorage.josCopia = JSON.stringify({llave: llave(), S: c}); } catch {}
+}
+function leerCopia() {
+  try { const c = JSON.parse(localStorage.josCopia || 'null'); return c && c.llave === llave() ? c.S : null; } catch { return null; }
+}
+const borrarCopia = () => { try { delete localStorage.josCopia; } catch {} };
+// Mientras "viejo" es true se ve la copia: se puede mirar, no cambiar nada
+let viejo = false;
+async function abrir() {
+  const copia = leerCopia();
+  if (!copia) { S = await api('ver'); return pintar(); }
+  S = copia; viejo = true; pintar(); estadoEnvio('Actualizando…', 'nota');
+  return refrescar();
+}
+async function refrescar() {
+  try { const n = await api('ver'); S = n; viejo = false; estadoEnvio(''); pintar(); }
+  catch (e) {
+    if (!e.red) { viejo = false; borrarCopia(); estadoEnvio(''); throw e; }
+    estadoEnvio(`Sin conexión · datos de las ${S.hora} <button data-a="reintentar">Reintentar</button>`, 'nota');
+  }
 }
 let ocupado = false;
 // Los cambios de horario se juntan en el teléfono y se mandan una sola vez con "Guardar"
@@ -137,7 +164,7 @@ async function hacer(a, d = {}) {
 }
 // Al volver a abrir la app, trae lo más nuevo sin estorbar
 document.addEventListener('visibilitychange', async () => {
-  if (document.visibilityState !== 'visible' || !S || !yo || ocupado || $('#dl').open) return;
+  if (document.visibilityState !== 'visible' || !S || !yo || ocupado || viejo || $('#dl').open) return;
   try { const n = await api('ver'); if (!ocupado && !$('#dl').open) { S = n; pintar(); } } catch {}
 });
 
@@ -539,7 +566,7 @@ const clic = {
     if (await hacer('cambiarPin', {pin: d.pin})) { yo.pin = d.pin; try { localStorage.jos = JSON.stringify(yo); } catch {} if (window.pines) window.pines[yo.id] = d.pin; alert('PIN cambiado.'); }
   }),
   nuevoPin: v => pedir('Nuevo PIN para ' + nombre(v), [['pin', 'PIN (4 números)', 'text', '']], async d => { if (await hacer('reiniciarPin', {...d, persona: v})) { if (window.pines) window.pines[v] = d.pin; alert('Listo. Díselo en persona.'); } }),
-  salir: () => { try { delete localStorage.jos; } catch {} yo = null; gente = []; entrar(); },
+  salir: () => { borrarCopia(); try { delete localStorage.jos; } catch {} yo = null; gente = []; entrar(); },
   publicar: v => pend.size ? alert('Primero toca Guardar.') : hacer('publicar', {lunes: v}),
   copiar: () => pend.size ? alert('Primero toca Guardar o Descartar.') : confirm('Se reemplaza el borrador con la semana actual. ¿Seguir?') && hacer('copiar'),
   enlaces: async () => {
@@ -637,6 +664,10 @@ const clic = {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (!b) return;
+  if (viejo) {
+    if (b.dataset.a === 'reintentar') { estadoEnvio('Actualizando…', 'nota'); refrescar().catch(entrar); return; }
+    if (b.dataset.a !== 'salir' && !(b.dataset.a === 'tab' && ['act', 'prox', 'info'].includes(b.dataset.v))) return;
+  }
   if (b.closest('#dl [data-pop]') && b.dataset.a !== 'copiaLink') $('#dl').close();
   clic[b.dataset.a](b.dataset.v);
 });
@@ -664,9 +695,9 @@ function pintar() {
 async function arrancar(donde) {
   const m = donde.parameter?.m, g = /^g=(L[0-9a-f]+)$/.exec(donde.hash || '')?.[1];
   if (g) {
-    yo = {enlace: g}; estadoEnvio('Entrando…', 'tapa');
-    try { S = await api('ver'); try { localStorage.jos = JSON.stringify(yo); } catch {} estadoEnvio(''); return pintar(); }
-    catch (e) { yo = null; estadoEnvio(''); alert(e.message); return entrar(); }
+    yo = {enlace: g}; if (!leerCopia()) estadoEnvio('Entrando…', 'tapa');
+    try { try { localStorage.jos = JSON.stringify(yo); } catch {} await abrir(); if (!viejo) estadoEnvio(''); return; }
+    catch (e) { yo = null; try { delete localStorage.jos; } catch {} estadoEnvio(''); alert(e.message); return entrar(); }
   }
   if (m === 'inicio') { yo = null; return entrar(); }
   if (m === 'invitado') {
@@ -674,7 +705,7 @@ async function arrancar(donde) {
     yo = null; return entrar();
   }
   if (yo?.id && !yo.pin) return entrarInvitado(yo.id);
-  yo ? api('ver').then(r => { S = r; pintar(); }).catch(entrar) : entrar();
+  yo ? abrir().catch(entrar) : entrar();
 }
 arrancar({parameter: Object.fromEntries(new URLSearchParams(location.search)), hash: location.hash.slice(1)});
 </script></body></html>
