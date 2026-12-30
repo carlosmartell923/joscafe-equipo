@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipo Jos</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-title" content="Equipo Jos">
+<meta name="theme-color" content="#1f4d3a">
+<link rel="icon" type="image/png" href="icono-equipo.png">
+<link rel="apple-touch-icon" href="icono-equipo.png">
+<style>
+:root{color-scheme:light dark;--v:#1f4d3a;--f:#f4f6f2;--t:#18231e;--c:#fff;--l:#ccd6cf}
+@media(prefers-color-scheme:dark){:root{--f:#111a16;--t:#e8efe9;--c:#19251f;--l:#31443a}}
+body{margin:0;background:var(--f);color:var(--t);font:16px/1.45 system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:0 6px 40px}
+nav{position:sticky;top:0;display:flex;gap:4px;overflow-x:auto;background:var(--v);padding:8px}
+button,input,select{font:inherit;padding:8px 12px;border:1px solid var(--l);border-radius:6px;background:var(--c);color:var(--t)}
+nav button{background:none;border:0;color:#fff;white-space:nowrap;padding:8px 6px;font-size:.82rem}
+nav .on{background:#fff;color:#1f4d3a}
+h1{font-size:1.35rem}h2{font-size:1rem;border-bottom:2px solid var(--v);margin:20px 0 6px}
+.f{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--l)}
+.m{font-style:normal;margin-left:1px}
+details{border-bottom:1px solid var(--l)}summary{padding:9px 0;cursor:pointer}summary span{padding:2px 8px;border-radius:4px;color:#111;margin-right:6px}
+textarea{font:inherit;padding:8px;border:1px solid var(--l);border-radius:6px;background:var(--c);color:var(--t)}
+.corte{margin:36px -6px 10px;height:14px;background:conic-gradient(#d93a2b 25%,#f2a23a 0 50%,#d93a2b 0 75%,#f2a23a 0) 0 0/14px 14px}
+.reglas{font-size:.8rem;opacity:.85;border-top:1px solid var(--l);margin-top:24px;padding-left:18px}
+.ancho{width:100%;margin-top:22px;background:var(--v);color:#fff;font-weight:600}
+dialog{width:min(90vw,380px);border:1px solid var(--l);border-radius:10px;background:var(--c);color:var(--t)}
+label{display:block;margin:8px 0}label[hidden]{display:none}label>*{display:block;width:100%;box-sizing:border-box}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-bottom:8px;text-align:center;align-content:start}
+.g>div{min-width:0}.g>button{padding:2px 0}.g b{font-size:11px}
+.ch{display:block;width:100%;margin:2px 0;padding:3px 0;border:0;border-radius:3px;font-size:clamp(9px,2.6vw,13px);line-height:1.25;color:#111;overflow:hidden;white-space:nowrap}
+h3{margin:14px 0 4px;padding:5px 8px;border-radius:4px;background:#f2a23a;color:#111;font-size:1rem}
+.vol h3{background:#d93a2b;color:#fff;font-size:.85rem}
+h3{display:flex;align-items:center;gap:6px}h3 i{font-size:.72rem;font-weight:400}h3 button{margin-left:auto;padding:2px 8px;font-size:.75rem}
+.sig h3{background:none;color:var(--t);border:1.5px dashed #f2a23a;font-size:.85rem;padding:3px 8px}
+.sig .g{gap:1px;margin-bottom:4px}.sig .ch{font-size:clamp(8.5px,2.35vw,12px);line-height:1.1;margin:1px 0;padding:1px 0}
+.sig .g>b{font-size:9px;font-weight:400}
+.vol .sig h3{background:none;color:var(--t);border-color:#d93a2b}
+.r{display:grid;grid-template-columns:1.9fr repeat(7,minmax(0,1fr));gap:1px;margin:1px 0;font-size:clamp(8.5px,2.35vw,12px);text-align:center;align-items:stretch}
+.r>*{border:1px solid var(--l);border-radius:3px;overflow:hidden;white-space:nowrap;padding:2px 0}
+.r .vv{border:2px solid #d93a2b}
+textarea[name=texto]{height:50vh}
+.d{font-size:11px}.r small{display:block;opacity:.6;font-size:.85em}.r .mal{background:#ffadad;color:#111}
+.dd{display:grid;grid-template-columns:4.2em 1fr 1fr;gap:4px;align-items:center;margin:4px 0}.dd input[type=time]{min-width:0;padding:6px 2px;font-size:.9rem}
+.hoy{outline:2px solid var(--t);outline-offset:-1px;border-radius:4px}.cobro{border:2px solid var(--v);border-radius:8px;padding:10px;margin:10px 0}
+.cobro .g>b{font-size:10px}.horas{font-size:clamp(10px,2.8vw,13px)}.horas>div{padding:6px 0;background:#8881;border-radius:4px}.total{font-size:18px}
+.p{font-style:normal;font-weight:900;font-size:1.25em;line-height:0}.animo{font-size:12.5px;line-height:1.35;border-left:4px solid var(--v);background:#8881;border-radius:6px;padding:6px 8px;margin:6px 0}
+.s{font-style:normal;font-size:.75em}.animo.sancion{border-color:#c62828}
+.puede{border:1.5px dashed #2f7d5b;border-radius:4px;font-size:clamp(8.5px,2.35vw,12px);line-height:1.15;margin:1px 0;overflow:hidden}
+#pend{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;gap:8px;align-items:center;justify-content:center;padding:10px;background:#f2a23a;color:#111;font-weight:600}#pend[hidden]{display:none}#pend .ok{background:#1f4d3a;color:#fff;font-weight:700}body{padding-bottom:70px}
+.pl{display:flex;flex-wrap:wrap;gap:5px}.pl button{padding:6px 8px;font-size:.85rem}
+.fab{position:fixed;right:12px;bottom:14px;z-index:9;background:var(--v);color:#fff;font-weight:600;border-radius:24px;box-shadow:0 2px 8px #0006}.yo{color:#111;padding:2px 10px;border-radius:6px}
+#est.tapa{position:fixed;inset:0;z-index:20;background:#0007;display:flex;align-items:center;justify-content:center}#est.tapa>div{background:var(--c);color:var(--t);border-radius:10px;padding:18px 22px;max-width:80vw;text-align:center}#est.nota{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;background:var(--v);color:#fff;border-radius:8px;padding:12px;text-align:center}
+.per{border:0;margin:6px 0}.per>summary{list-style:none;display:flex;align-items:center;gap:6px}.per>summary::-webkit-details-marker{display:none}.per>summary .est{margin-left:auto}
+.per[open],.tarjeta{border:2px solid var(--v);border-radius:14px;padding:4px 12px 12px;background:var(--c)}
+.ok{color:#2e7d52;font-weight:700}.pen{color:#b7791f;font-size:.8rem;border:0;background:none;padding:2px}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0;text-align:center}.tres>div{background:#8881;border-radius:8px;padding:8px 2px}.tres b{display:block;font-size:19px}.tres small{font-size:11px;opacity:.75}
+.av{display:block;width:100%;text-align:left;box-sizing:border-box;border:0;border-left:4px solid #999;background:#8881;border-radius:6px;padding:8px;margin:6px 0;font-size:.9rem}.av.hoyp{border-color:#e0a100;background:#e0a10033;font-weight:700}
+.bts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.bts .pri{background:var(--v);color:#fff}
+.con{font-size:.85rem;opacity:.8;border-top:1px solid var(--l);padding-top:8px}.con a{color:inherit}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mini>*{font-size:12px;padding:6px 9px;border:1px solid var(--l);border-radius:20px;background:var(--c);color:var(--t);text-decoration:none}
+.lapiz{float:right;margin-left:auto}dialog .f button{padding:4px 8px;font-size:.8rem}
+.tit{flex:1;text-align:center;color:#fff;font-weight:700;font-size:1.2rem;padding:4px}
+.ini{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 8px 0}.ini button{height:min(58px,8vh);border:0;border-radius:14px;font-weight:700;font-size:1.1rem;color:#111}
+.ini .inv{grid-column:1/-1;text-transform:capitalize;background:var(--v);color:#fff}.ini .ger{grid-column:1/-1;justify-self:center;width:calc(50% - 5px);margin-top:6px;background:none;border:1px solid var(--l);color:var(--t);opacity:.7}
+.pinp{max-width:300px;margin:auto;text-align:center;padding-top:12px}.pinp p{margin:8px 0}.quien{display:inline-block;padding:8px 32px;border-radius:12px;color:#111;font-weight:700;font-size:1.25rem}
+.puntos{font-size:30px;letter-spacing:12px;margin-bottom:8px;min-height:44px}.teclas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.teclas button{height:min(56px,8vh);font-size:22px;border-radius:12px;touch-action:manipulation}
+.pinp .ancho{margin-top:12px;height:50px;border-radius:12px}.liga{border:0;background:none;text-decoration:underline}
+</style></head><body>
+<nav id="nav"></nav><main id="m">Cargando…</main><dialog id="dl"></dialog><div id="est" hidden></div><div id="pend" hidden></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const DIAS = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const mas = (d, n) => { const x = new Date(d + 'T12:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const corta = d => new Date(d + 'T12:00:00Z').toLocaleDateString('es-MX', {day:'numeric', month:'long', timeZone:'UTC'});
+const rango = l => `del ${corta(l)} al ${corta(mas(l, 6))}`;
+const $$ = n => '$' + (+n).toLocaleString('es-MX', {maximumFractionDigits: 2});
+let S, yo = null, tab = 'act';
+try { yo = JSON.parse(localStorage.jos || 'null'); } catch {}
+
+// La pantalla vive en GitHub; los datos y avisos siguen en Google
+const DATOS = 'https://script.google.com/macros/s/AKfycbxmqVxydJc_AZLmbIR-lYNSkbpahyody5XSRnx1y9XHhYXB_D-L7oA2vm4NerDaZcbOvw/exec';
+async function servidor(cuerpo) {
+  const corta = new AbortController(), t = setTimeout(() => corta.abort(), 30000);
+  try {
+    const r = await fetch(DATOS, {method: 'POST', redirect: 'follow', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: cuerpo, signal: corta.signal});
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+async function api(a, d = {}) {
+  let r;
+  try { r = await servidor(JSON.stringify({...d, a, u: yo?.id, clave: yo?.pin, enlace: yo?.enlace})); }
+  catch { throw Object.assign(Error('Sin conexión.'), {red: true}); }
+  if (r.error) throw Error(r.error);
+  r.hora = new Date().toLocaleTimeString('es-MX', {hour: '2-digit', minute: '2-digit'});
+  return r;
+}
+let ocupado = false;
+// Los cambios de horario se juntan en el teléfono y se mandan una sola vez con "Guardar"
+let pend = new Map();
+try { pend = new Map(JSON.parse(localStorage.josPend || '[]')); } catch {}
+const guardarPend = () => { try { localStorage.josPend = JSON.stringify([...pend]); } catch {} };
+function poner(id, t) {
+  if (t) pend.set(id, t); else if (S.orig.some(x => x.id === id)) pend.set(id, null); else pend.delete(id);
+  guardarPend(); pintar();
+}
+function estadoEnvio(html, clase = '', ms = 0) {
+  const e = $('#est');
+  clearTimeout(estadoEnvio.t);
+  e.className = clase; e.innerHTML = html ? `<div>${html}</div>` : ''; e.hidden = !html;
+  if (ms) estadoEnvio.t = setTimeout(() => estadoEnvio(''), ms);
+}
+// Solo dice "Guardado" cuando la hoja confirma. Mientras envía, no deja tocar nada.
+async function hacer(a, d = {}) {
+  if (ocupado) return false;
+  const cambia = a !== 'ver';
+  if (cambia) d = {...d, rid: d.rid || Date.now().toString(36) + Math.random().toString(36).slice(2, 8)};
+  ocupado = true; estadoEnvio(cambia ? 'Enviando…' : 'Actualizando…', 'tapa');
+  try {
+    S = await api(a, d);
+    if (a === 'lote') { d.cambios.forEach(([id, t]) => { if (JSON.stringify(pend.get(id)) === JSON.stringify(t)) pend.delete(id); }); guardarPend(); }
+    pintar();
+    if (!cambia) estadoEnvio('');
+    else if (S.sinAviso && !S.admin) estadoEnvio('✅ Guardado, pero no salió el aviso a gerencia. Avísale en persona. <button id="x">Entendido</button>', 'tapa');
+    else estadoEnvio('✅ Guardado', 'nota', 2500);
+    if ($('#x')) $('#x').onclick = () => estadoEnvio('');
+    return true;
+  } catch (e) {
+    if (e.red && cambia) {
+      estadoEnvio('❌ <b>No se pudo confirmar.</b> Revisa tu internet y reintenta; no se duplica.<br><button id="re">Reintentar</button> <button id="x">Cerrar</button>', 'tapa');
+      $('#re').onclick = () => { estadoEnvio(''); hacer(a, d); };
+      $('#x').onclick = () => estadoEnvio('');
+    } else { estadoEnvio(''); alert(cambia ? '❌ No se guardó: ' + e.message : e.message); }
+    return false;
+  } finally { ocupado = false; }
+}
+// Al volver a abrir la app, trae lo más nuevo sin estorbar
+document.addEventListener('visibilitychange', async () => {
+  if (document.visibilityState !== 'visible' || !S || !yo || ocupado || $('#dl').open) return;
+  try { const n = await api('ver'); if (!ocupado && !$('#dl').open) { S = n; pintar(); } } catch {}
+});
+
+// Inicio: un botón por persona, invitado al centro y gerencia abajo. Después, el teclado del PIN
+let gente = [], elegido = null, clave = '';
+const titulo = () => { $('#nav').innerHTML = '<div class="tit">Equipo 🐟 🌋</div>'; $('#pend').hidden = true; };
+const tono = p => p.color || COLORES[p.i % 12][0];
+async function entrar() {
+  elegido = null;
+  try {
+    if (!gente.length) gente = (await api('nombres')).nombres;
+    titulo();
+    const equipo = gente.filter(p => !p.admin && !p.invitado), arriba = Math.ceil(equipo.length / 4) * 2;
+    const b = (p, clase = '', estilo = `background:${tono(p)}`) => `<button class="${clase}" style="${estilo}" data-a="quien" data-v="${p.id}">${esc(p.nombre)}</button>`;
+    $('#m').innerHTML = `<div class="ini">${equipo.slice(0, arriba).map(p => b(p)).join('')}${gente.filter(p => p.invitado).map(p => b(p, 'inv', '')).join('')}${equipo.slice(arriba).map(p => b(p)).join('')}${gente.filter(p => p.admin).map(p => b(p, 'ger', '')).join('')}</div>`;
+  } catch { $('#m').textContent = 'No se pudo conectar. Revisa tu internet y vuelve a abrir.'; }
+}
+function teclado() {
+  titulo();
+  const inv = elegido.invitado;
+  $('#m').innerHTML = `<div class="pinp"><span class="quien" style="background:${elegido.admin ? 'var(--v);color:#fff' : inv ? '#1f4d3a;color:#fff' : tono(elegido)}">${esc(elegido.nombre)}</span><p>${inv ? '&nbsp;' : 'Escribe tu PIN'}</p>
+    <div class="puntos">${'●'.repeat(clave.length)}${'○'.repeat(4 - clave.length)}</div>
+    <div class="teclas">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].map(k => k ? boton('tecla', k, k) : '<span></span>').join('')}</div>
+    <p><button class="liga" data-a="volver">← No soy yo</button></p></div>`;
+}
+// El invitado solo ve horarios publicados: se van pidiendo mientras aparece el teclado y se muestra la última copia
+let previo = null;
+const pedirInvitado = id => servidor(JSON.stringify({a: 'ver', u: id, clave: ''})).then(r => { if (r.error) throw Error(r.error); r.hora = new Date().toLocaleTimeString('es-MX', {hour: '2-digit', minute: '2-digit'}); try { localStorage.josInv = JSON.stringify(r); } catch {} return r; });
+async function entrarInvitado(id) {
+  const esperado = previo || pedirInvitado(id); previo = null;
+  yo = {id, pin: ''}; try { localStorage.jos = JSON.stringify(yo); } catch {}
+  elegido = null; tab = 'act';
+  let copia = null; try { copia = JSON.parse(localStorage.josInv || 'null'); } catch {}
+  if (copia && copia.yo === id) { S = copia; pintar(); }
+  else estadoEnvio('Entrando…', 'tapa');
+  try { const r = await esperado; if (yo?.id === id) { S = r; estadoEnvio(''); pintar(); } }
+  catch { estadoEnvio(''); if (!(copia && copia.yo === id)) { yo = null; alert('Sin conexión. Intenta otra vez.'); entrar(); } }
+}
+async function ingresar(pin) {
+  if (ocupado) return;
+  ocupado = true; estadoEnvio('Entrando…', 'tapa');
+  yo = {id: elegido.id, pin};
+  try {
+    S = await api('ver'); try { localStorage.jos = JSON.stringify(yo); } catch {}
+    elegido = null; tab = 'act'; estadoEnvio(''); pintar();
+  } catch (e) { yo = null; clave = ''; estadoEnvio(''); alert(e.message); teclado(); }
+  finally { ocupado = false; }
+}
+document.addEventListener('keydown', e => {
+  if (!elegido || $('#dl').open) return;
+  if (/^\d$/.test(e.key)) clic.tecla(e.key); else if (e.key === 'Backspace') clic.tecla('⌫');
+});
+
+// Formulario emergente: campos = [nombre, etiqueta, tipo u opciones, valor]
+function pedir(titulo, campos, listo, extra = '', enviar = 'Guardar') {
+  $('#dl').innerHTML = `<form method="dialog"><h2>${esc(titulo)}</h2>${extra}${campos.map(([k, l, t, v]) => `<label>${l}${Array.isArray(t)
+    ? `<select name="${k}">${t.map(([a, b]) => `<option value="${a}" ${a === v ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>`
+    : t === 'textarea' ? `<textarea name="${k}" rows="3">${esc(v)}</textarea>` : `<input name="${k}" type="${t}" value="${esc(v)}">`}</label>`).join('')}<button value="ok">${enviar}</button> <button value="no">Cancelar</button></form>`;
+  $('#dl').onclose = () => { if ($('#dl').returnValue === 'ok') listo(Object.fromEntries(new FormData($('#dl form')))); };
+  $('#dl').returnValue = ''; $('#dl').showModal();
+}
+const nombre = id => S.personas.find(p => p.id === id)?.nombre || '';
+const marcaDetalle = id => { const p = S.personas.find(p => p.id === id) || {}; return (p.marca ? '<i class="m" title="Retardos">⚠️</i>' : '') + (p.naranja ? '<i class="m" title="Penalización">🔶</i>' : ''); };
+// Puntito discreto: el servidor solo manda la marca a la persona y a gerencia
+const marca = id => { const p = S.personas.find(p => p.id === id) || {}; return ['', '<i class="p"> •</i>', '<i class="p"> ✱</i>', '<i class="s"> 🔴</i>'][p.nivel || 0]; };
+function avisoFaltas() {
+  const c = S.mi.cuenta, r = c.faltas.filter(x => x.tipo === 'retardo').length, p = c.faltas.length - r;
+  if (c.sancion) return `<p class="animo sancion">🔴 <b>Sanción vigente</b> hasta ${diaCorto(c.hasta)}. Lo que pasó ya está anotado; lo que sigue depende de ti. Cada turno a tiempo cuenta.</p>`;
+  if (!c.faltas.length) return '';
+  const que = [r ? (r > 1 ? `${r} retardos` : 'un retardo') : '', p ? (p > 1 ? `${p} penalizaciones` : 'una penalización') : ''].filter(Boolean).join(' y ');
+  return `<p class="animo">⚠️ <b>Aviso preventivo:</b> ${que}. A cualquiera le pasa; lo que cuenta es la responsabilidad que sigue. ¡Vamos por el próximo turno!</p>`;
+}
+const esInvitado = p => !p.admin && p.nombre.replace(/[^a-z]/gi, '').toLowerCase() === 'invitado';
+const activos = () => S.personas.filter(p => p.activo && !esInvitado(p)).sort((a, b) => a.admin - b.admin).map(p => [p.id, p.nombre]);
+const boton = (a, texto, v = '') => `<button data-a="${a}" data-v="${v}">${texto}</button>`;
+
+const COLORES = [['#8ecbff','Azul'],['#a8e6a1','Verde'],['#ffadad','Rosa'],['#d0bfff','Morado'],['#8ee3d8','Turquesa'],['#f5b0e0','Fucsia'],['#cfd8dc','Gris'],['#d7ccc8','Café'],['#a5f3fc','Cielo'],['#c6f6d5','Menta'],['#b6c8e8','Acero'],['#e9d5ff','Lila']];
+const color = id => S.personas.find(p => p.id === id)?.color || COLORES[Math.max(0, S.personas.findIndex(p => p.id === id)) % 12][0];
+const hr = t => t.replace(/^0/, '').replace(':00', '');
+const corto = l => { const f = mas(l, 6), m = d => corta(d).split(' de ')[1].slice(0, 3); return `${+l.slice(8)}${m(l) === m(f) ? '' : ' ' + m(l)}-${+f.slice(8)} ${m(f)}`; };
+function tabla(local, l, borrador) {
+  const sig = l === S.prox, pub = S.publicadas.includes(l);
+  const accion = !S.admin ? '' : sig && !borrador ? boton('tab', pub ? 'Editar' : 'Borrador', 'prox') : pub ? '' : boton('publicar', 'Publicar', l);
+  let h = `<h3>${local === 'Jos' ? '🐟' : '🌋'} ${local} <i>(${corto(l)}${sig && pub && new Date(S.hoy + 'T12:00:00Z').getUTCDay() ? ', preliminar' : ''})</i>${accion}</h3>`;
+  const caja = x => `<div class="${sig && !borrador ? 'sig' : ''}">${x}</div>`;
+  if (!pub && !S.admin) return caja(h + '<p>Por publicar</p>');
+  const dias = DIAS.map((d, i) => mas(l, i));
+  h += `<div class="g">${dias.map((f, i) => `<b class="${f === S.hoy ? 'hoy' : ''}">${DIAS[i].slice(0, 3)}${S.festivos.includes(f) ? '★' : ''}</b>`).join('')}</div>`;
+  [t => t.entrada < '12:00', t => t.entrada >= '12:00'].forEach(turno => {
+    h += `<div class="g">${dias.map(f => `<div class="${f === S.hoy ? 'hoy' : ''}">${S.turnos.filter(t => t.local === local && t.fecha === f && turno(t)).sort((a, b) => a.entrada.localeCompare(b.entrada)).map(t =>
+      `<button class="ch" style="background:${color(t.persona)}" ${S.admin ? `data-a="turno" data-v="${t.id}"` : t.persona === S.yo ? `data-a="pedir" data-v="${t.id}"` : ''}>${esc(nombre(t.persona))}${marca(t.persona)}<br>${hr(t.entrada)}-${hr(t.salida)}</button>`).join('')}</div>`).join('')}</div>`;
+  });
+  if (S.admin) h += `<div class="g">${dias.map(f => boton('nuevo', '+', local + '|' + f)).join('')}</div>`;
+  return caja(h);
+}
+// Primero toda la semana actual (Jos y Volcán) y después toda la próxima
+const semanas = () => [S.act, S.prox].map((l, i) => `${i ? '<div class="corte"></div>' : ''}<h2>${i ? 'Próxima semana' : 'Esta semana'}</h2>${tabla('Jos', l)}<div class="vol">${tabla('Volcán', l)}</div>`).join('');
+const turnosDe = (id, l) => S.turnos.filter(t => t.persona === id && t.fecha >= l && t.fecha < mas(l, 7));
+const horasDe = ts => ts.reduce((s, t) => { const m = x => +x.slice(0, 2) * 60 + +x.slice(3); return s + (m(t.salida) - m(t.entrada)) / 60; }, 0);
+const semaforo = (id, f, e, s) => disponible(id, f) === null ? '' : disponible(id, f) === '' || (e && s && fuera(id, f, e, s)) ? '🟡 ' : '🟢 ';
+function quienPuede(l) {
+  const dias = DIAS.map((d, i) => mas(l, i)), gente = activos().map(p => p[0]).filter(id => !S.personas.find(p => p.id === id).admin);
+  const sin = gente.filter(id => dias.every(f => disponible(id, f) === null));
+  return `<h2>Quién puede venir</h2><div class="g">${DIAS.map(d => `<b>${d.slice(0, 3)}</b>`).join('')}</div><div class="g">${dias.map(f => `<div>${gente.filter(id => disponible(id, f)).map(id =>
+    `<div class="puede">${esc(nombre(id))}${turnosDe(id, l).some(t => t.fecha === f) ? ' ✓' : ''}<br>${verDisp(disponible(id, f))}</div>`).join('') || '–'}</div>`).join('')}</div>
+    <p><small>✓ ya tiene turno ese día.${sin.length ? ' Sin registrar: ' + sin.map(id => esc(nombre(id))).join(', ') + '.' : ''}</small></p>` +
+    S.disp.filter(x => x.semana === l && x.nota).map(x => `<p><small>${esc(nombre(x.persona))}: ${esc(x.nota)}</small></p>`).join('');
+}
+function general(l) {
+  const celdas = DIAS.map((d, i) => mas(l, i));
+  return `<h2>Por persona</h2><div class="r"><b></b>${DIAS.map(d => `<b>${d.slice(0, 2)}</b>`).join('')}</div>` + S.personas.filter(p => p.activo && !esInvitado(p) && (!p.admin || turnosDe(p.id, l).length)).map(p => {
+    const ts = turnosDe(p.id, l);
+    return `<div class="r"><span style="background:${color(p.id)};color:#111">${esc(p.nombre)} ${horasDe(ts)}h</span>${celdas.map(f => `<span>${ts.filter(t => t.fecha === f).map(t => `${hr(t.entrada)}-${hr(t.salida)}`).join('<br>') || '–'}</span>`).join('')}</div>`;
+  }).join('');
+}
+function info(id, l) {
+  const ts = turnosDe(id, l), libres = DIAS.filter((d, i) => !ts.some(t => t.fecha === mas(l, i))).map(d => d.slice(0, 3));
+  return `${ts.length} turnos, ${horasDe(ts)} h. Libre: ${libres.join(', ') || 'ningún día'}`;
+}
+
+const TIPOS = [['cambio', 'Cambio de turno'], ['ajuste', 'Ajustar mi horario'], ['aclaración', 'Aclaración'], ['plática', 'Quiero platicar un tema'], ['otro', 'Otro']];
+const tipoDe = t => t === 'ajuste' ? 'ajuste de horario' : t === 'canje' ? 'Canje por entregar' : t === 'dato' ? 'cambio de dato' : TIPOS.find(x => x[0] === t)?.[1] || t;
+function miSemana() {
+  const dias = DIAS.map((d, i) => mas(S.act, i));
+  return `<h1>Hola, ${esc(nombre(S.yo))} ${marca(S.yo)}</h1><h3>Tu semana <i>(${corto(S.act)})</i></h3><div class="g">${DIAS.map((d, i) => `<b class="${dias[i] === S.hoy ? 'hoy' : ''}">${d.slice(0, 3)}</b>`).join('')}</div><div class="g">${dias.map(f => `<div class="${f === S.hoy ? 'hoy' : ''}">${S.turnos.filter(t => t.persona === S.yo && t.fecha === f).map(t => `<span class="ch" style="background:${color(S.yo)}">${t.local === 'Volcán' ? '🌋<br>' : '🐟<br>'}${hr(t.entrada)}-${hr(t.salida)}</span>`).join('') || '–'}</div>`).join('')}</div>`;
+}
+function solicitud(turno) {
+  const desdeTurno = !!turno;
+  const mios = S.turnos.filter(t => t.persona === S.yo && t.fecha >= S.act).map(t => [t.id, `${diaCorto(t.fecha)}, ${hr(t.entrada)}-${hr(t.salida)}`]);
+  const hoy = new Date().toLocaleDateString('sv-SE');
+  turno = turno || S.turnos.filter(t => t.persona === S.yo && t.fecha >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha))[0]?.id;
+  pedir('Solicitud', [['tipo', '¿Qué necesitas?', TIPOS, desdeTurno ? 'cambio' : 'aclaración'], ['turno', 'Qué turno', mios, turno], ['cubre', 'Quién te cubre', [['', 'Nadie aún'], ...activos().filter(p => p[0] !== S.yo)]], ['entrada', 'Entrada', 'time', ''], ['salida', 'Salida', 'time', ''], ['motivo', 'Justificación', 'textarea', '']],
+    d => !d.motivo.trim() ? alert('Falta escribir el texto.') : d.tipo === 'ajuste' && !(d.entrada < d.salida) ? alert('Revisa las horas.') : hacer('solicitar', d), '', 'Enviar');
+  const tipo = $('#dl [name=tipo]'), ver = () => {
+    const ver1 = (k, si) => { $(`#dl [name=${k}]`).parentElement.hidden = !si; };
+    ver1('turno', ['cambio', 'ajuste'].includes(tipo.value)); ver1('cubre', tipo.value === 'cambio');
+    ver1('entrada', tipo.value === 'ajuste'); ver1('salida', tipo.value === 'ajuste');
+    $('#dl [name=motivo]').parentElement.firstChild.textContent = {cambio: 'Justificación', ajuste: 'Motivo', 'aclaración': '¿Qué quieres aclarar?', 'plática': '¿Sobre qué tema?', otro: 'Descríbelo'}[tipo.value];
+  };
+  const sel = $('#dl [name=turno]'), horas = () => {
+    const t = S.turnos.find(t => t.id === sel.value);
+    if (t) { $('#dl [name=entrada]').value = t.entrada; $('#dl [name=salida]').value = t.real || t.salida; }
+  };
+  tipo.onchange = ver; sel.onchange = horas; horas(); ver();
+}
+const INFO_BASE = `# Tu horario
+Tómalo con responsabilidad: un cambio afecta el trabajo de todos.
+Pide cambios solo cuando sea necesario. Las dudas, en persona o por mensaje.
+# Cambios
+Avisa con tiempo y busca quién te cubra.
+Si tú pides el cambio, tú le das seguimiento.
+Solo vale cuando la gerencia lo aprueba.
+# Disponibilidad
+Mándala a más tardar el viernes.
+La permanente la aprueba la gerencia.
+Es una guía: la gerencia decide los turnos.
+# Siempre con motivo
+Sin justificación no se atiende.
+En casos de fuerza mayor nos apoyamos como equipo.
+# Llegar tarde o salir antes
+1. Avisa de inmediato a la gerencia.
+2. Regístralo en Solicitud, con la hora y el motivo.
+3. Espera la confirmación.
+# Pago
+Tu último día de la semana, solicita tu cobro en Horarios.
+Revísalo y, si algo no cuadra, pide ajuste.
+Hora extra: desde 45 minutos después de tu turno.
+# Retardos y penalizaciones
+Retardo: más de 5 minutos.
+Retardos y otras fallas suman juntos.
+Cada 2 se reinician tus 40 horas.
+Junto a tu nombre, solo para ti y gerencia: • una falta, ✱ dos.
+Duran 30 días.
+# Sanción 🔴
+Una tercera falta en ese plazo. Dura 30 días.
+Tus siguientes 5 turnos no suman para tu beneficio y no hay bonos.
+# Bebida y platillo
+Cada 40 horas. No se acumula.
+Canjéalo en Perfil.`;
+const INFO_ADMIN = `# Al aceptar un cambio
+Con quien cubre: pasa el turno completo, automático.
+Sin quien cubre: se abre el turno y lo ajustas tú.
+Cubren solo una parte: deja "Quién te cubre" vacío y agrega el turno con +.`;
+const texto = t => t.split('\n').map(x => x.startsWith('#') ? `<h2>${esc(x.slice(1).trim())}</h2>` : x.trim() ? `<p>${esc(x)}</p>` : '').join('');
+
+const lunesDe = f => mas(f, -((new Date(f + 'T12:00:00Z').getUTCDay() + 6) % 7));
+const perm = id => S.disp.find(x => x.persona === id && !x.semana && x.estado === 'aprobada');
+const deSemana = (id, l) => S.disp.find(x => x.persona === id && x.semana === l);
+function disponible(id, f) {
+  const r = deSemana(id, lunesDe(f)) || perm(id);
+  return r ? r.dias[(new Date(f + 'T12:00:00Z').getUTCDay() + 6) % 7] : null;
+}
+function fuera(id, f, e, s) {
+  const d = disponible(id, f);
+  if (d === null) return false;
+  const [a, b] = d.split('-');
+  return !d || e < a || s > b;
+}
+const verDisp = d => d === null ? '' : d === '' ? '✕' : d.split('-').map(hr).join('-');
+const resumenDias = r => r ? `<div class="g">${DIAS.map(d => `<b>${d.slice(0, 3)}</b>`).join('')}${r.dias.map(d => `<span class="d">${verDisp(d)}</span>`).join('')}</div>` : '<p>Sin registrar.</p>';
+function miDisponibilidad() {
+  const fija = perm(S.yo), pend = S.disp.find(x => x.persona === S.yo && !x.semana && x.estado === 'pendiente'), sem = deSemana(S.yo, S.prox);
+  return `<h1>Disponibilidad</h1><h2>Próxima semana <small>(${corto(S.prox)})</small></h2><p><small>Mándala a más tardar el viernes.</small></p>${resumenDias(sem || fija)}
+    <p>${sem ? 'Enviada.' : fija ? 'Si no mandas cambios, se usa tu permanente.' : ''} ${boton('dispo', sem ? 'Cambiar' : 'Mandar', 'prox')}</p>
+    <h2>Permanente</h2>${resumenDias(fija)}${pend ? `<p>Cambio por aprobar:</p>${resumenDias(pend)}` : ''}<p>${boton('dispo', 'Cambiar', 'perm')}</p>`;
+}
+function formDisp(tipo) {
+  const base = (tipo === 'prox' && deSemana(S.yo, S.prox)) || perm(S.yo);
+  $('#dl').innerHTML = `<form method="dialog"><h2>${tipo === 'prox' ? 'Próxima semana' : 'Permanente'}</h2>${DIAS.map((n, i) => {
+    const d = base ? base.dias[i] : '08:00-22:00', [a, b] = (d || '08:00-22:00').split('-');
+    return `<div class="dd"><span><input type="checkbox" name="p${i}" ${d ? 'checked' : ''}> ${n.slice(0, 3)}</span><input type="time" name="a${i}" value="${a}"><input type="time" name="b${i}" value="${b}"></div>`;
+  }).join('')}<p><small>Desmarca los días que no puedes.</small></p><label>Nota o motivo<textarea name="nota" rows="2"></textarea></label><button value="ok">Enviar</button> <button value="no">Cancelar</button></form>`;
+  $('#dl').onclose = () => {
+    if ($('#dl').returnValue !== 'ok') return;
+    const v = Object.fromEntries(new FormData($('#dl form')));
+    hacer('disponer', {permanente: tipo !== 'prox', nota: v.nota, dias: DIAS.map((n, i) => v['p' + i] ? `${v['a' + i]}-${v['b' + i]}` : '')});
+  };
+  $('#dl').returnValue = ''; $('#dl').showModal();
+}
+const pendientes = () => S.disp.filter(x => !x.semana && x.estado === 'pendiente');
+// Pagos que ya tocan (o de semanas pasadas) y que no se están viendo como solicitud de cobro
+const porPagar = () => S.resumen.flatMap(r => r.pagos.filter(p => p.saldo > 0 && (r.toca.includes(p.sem) || p.sem < S.act) && !S.solicitudes.some(s => s.tipo === 'cobro' && s.persona === r.id && s.turno === p.sem)).map(p => ({id: r.id, p})));
+const pagoHTML = ({id, p}) => `<div class="cobro"><b>💵 ${esc(nombre(id))}${S.personas.find(x => x.id === id).activo ? '' : ' (baja)'}: pago pendiente</b><div class="f total"><span>${corto(p.sem)} · ${hCobro(p)} h</span><b>${$$(p.saldo)}</b></div><p>${boton('pagar', 'Marcar pagado', id + '|' + p.sem)} ${boton('copia', 'Copiar pago', id + '|' + p.sem)}</p></div>`;
+
+const diaCorto = f => `${DIAS[(new Date(f + 'T12:00:00Z').getUTCDay() + 6) % 7]} ${+f.slice(8)} ${corta(f).split(' de ')[1].slice(0, 3)}`;
+const hCobro = p => p.base + p.extra;
+function semanaCobro(p) {
+  const dias = [...Array(7)].map((_, i) => new Date(Date.parse(p.sem + 'T12:00:00Z') + i * 864e5).toISOString().slice(0, 10));
+  const notas = [p.extra ? `${p.extra} h extra` : '', p.fest ? `★ festivo, se paga triple` : ''].filter(Boolean).join('. ');
+  return `<div class="g">${DIAS.map((d, i) => `<b>${d.slice(0, 3)} ${+dias[i].slice(8)}</b>`).join('')}</div>
+    <div class="g horas">${dias.map(f => `<div>${p.turnos.filter(t => t.fecha === f).map(t => `<div>${hr(t.entrada)}-${hr(t.salida)}${t.festivo ? ' ★' : ''}</div>`).join('') || '–'}</div>`).join('')}</div>
+    <div class="f total"><span>${hCobro(p)} h</span><b>Total ${$$(p.saldo)}</b></div>${notas ? `<small>${notas}</small>` : ''}`;
+}
+const resumenCobro = p => `Semana ${p.semana} · ${hCobro(p)} h · <b>${$$(p.saldo)}</b>`;
+function tarjetaCobro() {
+  return S.mi.cobros.map(p => {
+    const s = S.solicitudes.find(s => s.tipo === 'cobro' && s.turno === p.sem && s.estado !== 'pagado');
+    if (s) return `<div class="cobro"><b>${s.estado === 'aprobado' ? 'Cobro aprobado ✅' : 'Cobro solicitado ✅'}</b><p>${resumenCobro(p)}</p>${s.motivo ? `<small>Pediste ajuste: ${esc(s.motivo)}</small><br>` : ''}${s.respuesta ? `<small>Gerencia: ${esc(s.respuesta)}</small>` : ''}</div>`;
+    return `<div class="cobro"><b>${p.turnos.some(t => t.fecha === S.hoy) ? 'Hoy te toca tu cobro' : 'Tienes un cobro pendiente'}</b>${semanaCobro(p)}
+      <p>${boton('cobrar', 'Solicitar cobro', p.sem)} ${boton('ajuste', 'Pedir ajuste', p.sem)}</p></div>`;
+  }).join('');
+}
+function solicitudHTML(s) {
+  const quien = `<b>${esc(nombre(s.persona))}: ${esc(s.tipo === 'cobro' ? 'cobro' : tipoDe(s.tipo))}</b>`, estado = S.admin ? '' : `<br><b>${s.estado === 'pendiente' ? 'Guardada. Gerencia aún no responde' : s.estado}</b>`;
+  if (s.tipo === 'cobro') return `<div class="cobro">${quien}${semanaCobro(s.p)}${s.motivo ? `<p>Pide ajuste: ${esc(s.motivo)}</p>` : ''}${estado}
+    ${S.admin ? `<p>${boton('corregir', 'Corregir horas', s.persona + '|' + s.turno)} ${s.estado === 'aprobado' ? 'Aprobado.' : boton('aprobarCobro', 'Aprobar', s.id)} ${boton('pagar', 'Marcar pagado', s.persona + '|' + s.turno)}</p>` : ''}</div>`;
+  const cambio = s.tipo === 'cambio' ? `<br>${s.t ? `${diaCorto(s.t.fecha)}, ${hr(s.t.entrada)}-${hr(s.t.salida)}` : 'Turno borrado'}. ${s.cubre ? 'Cubre ' + esc(nombre(s.cubre)) : 'Sin quien cubra'}` : '';
+  if (s.tipo === 'ajuste') {
+    const [e, f] = String(s.respuesta).split('-'), nuevo = `${hr(e)}-${hr(f)}`, m = x => +x.slice(0, 2) * 60 + +x.slice(3);
+    const dif = s.t ? Math.round((m(f) - m(e) - m(s.t.real || s.t.salida) + m(s.t.entrada)) / 6) / 10 : 0;
+    const que = !s.t ? `Turno borrado. Pedía ${nuevo}` : s.estado === 'pendiente' ? `${diaCorto(s.t.fecha)}<br>${hr(s.t.entrada)}-${hr(s.t.real || s.t.salida)} → <b>${nuevo}</b>${dif ? ` (${Math.abs(dif)} h ${dif > 0 ? 'más' : 'menos'})` : ''}` : `${diaCorto(s.t.fecha)}, ${nuevo}`;
+    return `<div class="f"><span>${quien}<br>${que}<br>${esc(s.motivo)}${estado}</span>${S.admin ? `<span>${boton('si', 'Aceptar', s.id)} ${boton('no', 'Rechazar', s.id)}</span>` : ''}</div>`;
+  }
+  const antes = S.admin && s.tipo === 'dato' ? S.fichas.find(f => f.Persona === s.persona)?.[s.turno] : '';
+  const detalle = s.tipo === 'dato' ? `${esc(nombreDato(s.turno))}: ${esc(s.motivo)}${antes ? `<br><small>Antes: ${esc(antes)}</small>` : ''}` : esc(s.motivo);
+  return `<div class="f"><span>${quien}${cambio}<br>${detalle}${estado}</span>${!S.admin ? '' : ['cambio', 'extra', 'bono', 'dato'].includes(s.tipo) ? `<span>${boton('si', 'Aceptar', s.id)} ${boton('no', 'Rechazar', s.id)}</span>` : boton('si', 'Atendido', s.id)}</div>`;
+}
+const historialHTML = l => l.map(x => {
+  const semanal = +x.dias > 0, tipo = x.tipo || 'Bono';
+  const notas = [+x.festivo ? '★ festivo' : '', semanal && +x.bono ? `${tipo} ${$$(x.bono)}` : '', x.concepto ? esc(x.concepto) : ''].filter(Boolean).join(' · ');
+  return `<div class="f"><span>${semanal ? `Semana ${x.semana} · ${x.horas} h` : `${esc(tipo)} · semana ${x.semana}`}, ${x.anio}${notas ? `<br><small>${notas}</small>` : ''}</span><b>${$$(x.total)}</b></div>`;
+}).join('') || '<p>Aún no hay pagos.</p>';
+const EXTRAS = ['Bono', 'Ajuste', 'Aguinaldo', 'Finiquito', 'Otro'];
+const camposExtra = () => `<label>Tipo<select name="tipo">${EXTRAS.map(t => `<option>${t}</option>`).join('')}</select></label><label>Monto $<input name="bono" type="number"></label><label>Nota (opcional)<input name="concepto"></label>`;
+
+// Perfiles: una tarjeta por persona. Lo de diario a la vista y lo demás en botones chicos
+const CUENTA = ['Banco', 'CLABE', 'Titular'];
+const CONTACTO = ['Nombre completo', 'Nombre', 'Celular', 'Correo', 'Domicilio', 'Fecha de nacimiento', 'CURP'];
+const SALUD = ['C1 nombre', 'C1 parentesco', 'C1 celular', 'C2 nombre', 'C2 parentesco', 'C2 celular', 'Tipo de sangre', 'Alergias', 'Condición o medicamento', 'Adulto nombre', 'Adulto parentesco', 'Adulto celular'];
+const ETIQUETAS = {'C1 nombre': 'Contacto 1', 'C1 parentesco': 'Parentesco del contacto 1', 'C1 celular': 'Celular del contacto 1', 'C2 nombre': 'Contacto 2', 'C2 parentesco': 'Parentesco del contacto 2', 'C2 celular': 'Celular del contacto 2', 'Adulto nombre': 'Adulto responsable', 'Adulto parentesco': 'Parentesco del adulto', 'Adulto celular': 'Celular del adulto', Titular: 'Titular de la cuenta'};
+const nombreDato = c => ETIQUETAS[c] || c;
+// Ventana que solo muestra; sus botones la cierran antes de hacer algo
+function ventana(titulo, html) {
+  $('#dl').innerHTML = `<div data-pop><h2>${esc(titulo)}</h2>${html}</div><form method="dialog"><button value="no">Cerrar</button></form>`;
+  $('#dl').onclose = null; $('#dl').showModal();
+}
+const mini = (a, texto, v) => `<button data-a="${a}" data-v="${v}">${texto}</button>`;
+const tres = (...x) => `<div class="tres">${x.map(([a, b]) => `<div><b>${a}</b><small>${b}</small></div>`).join('')}</div>`;
+const contacto = (f, extra = '') => `<div class="con">${[['📞', f.Celular], ['✉️', f.Correo], ['📍', f.Domicilio], ['👤', f['Nombre completo']]].filter(x => x[1]).map(x => `${x[0]} ${esc(x[1])}<br>`).join('')}${extra}</div>`;
+const salud = f => SALUD.filter(c => f[c]).map(c => `<div class="f"><span><small>${nombreDato(c)}</small><br>${/celular/.test(c) ? `<a href="tel:${esc(f[c])}">${esc(f[c])}</a>` : esc(f[c])}</span></div>`).join('') || '<p>Sin datos.</p>';
+const cuentaHTML = f => f.CLABE || f.Banco || f.Titular ? CUENTA.map(c => `<div class="f"><span><small>${nombreDato(c)}</small><br>${esc(f[c] || '–')}</span></div>`).join('') : '<p>Sin cuenta registrada.</p>';
+const fichaDe = id => S.fichas.find(f => f.Persona === id);
+const fila = id => S.resumen.find(r => r.id === id);
+const debe = r => r.pagos.filter(p => p.saldo > 0);
+function tarjeta(r) {
+  const p = S.personas.find(p => p.id === r.id), f = fichaDe(r.id), avisos = S.solicitudes.filter(s => s.persona === r.id);
+  const sem = r.pagos.find(x => x.sem === S.act), d = debe(r), total = d.reduce((t, x) => t + x.saldo, 0);
+  const toca = d.filter(x => r.toca.includes(x.sem)), hoyToca = toca.some(x => x.turnos.some(t => t.fecha === S.hoy));
+  const c = r.cuenta, sol = avisos.filter(s => s.tipo !== 'canje'), canje = avisos.filter(s => s.tipo === 'canje');
+  const iconos = marcaDetalle(r.id) + (toca.length ? ' 💰' : '') + (sol.length ? ' 📩' : '') + (canje.length ? ' ☕' : '') + (c.sancion ? ' 🔴' : '');
+  const estado = !f ? '' : f.Revisado ? '<span class="est ok" title="Confirmada">✓</span>' : '<span class="est pen">● pendiente</span>';
+  const docs = f && /^https:\/\/drive\.google\.com\//.test(f.Documentos) ? `<a href="${esc(f.Documentos)}" target="_blank" rel="noopener">📎 Documentos</a>` : '';
+  const acumuladas = `⏱️ ${c.total} h acumuladas`;
+  return `<details class="per" data-id="${r.id}" ${abiertos.has(r.id) ? 'open' : ''}><summary><span class="yo" style="background:${color(r.id)}">${esc(p.nombre)}</span>${iconos}${p.activo ? '' : ' (baja)'}${estado}</summary>
+    ${f ? `<p>${f.Revisado ? '' : boton('revisarFicha', '✓ Ya revisé sus datos', f.Ficha) + ' '}<button class="lapiz" data-a="corregirFicha" data-v="${f.Ficha}" aria-label="Corregir datos">✏️</button></p>` : ''}
+    ${tres([(sem ? sem.base + sem.extra : 0) + ' h', 'esta semana'], [$$(total), 'por pagar'], [Math.min(c.horas, 40) + '/40', 'beneficio'])}
+    ${toca.length ? `<div class="av hoyp">💵 ${hoyToca ? 'Hoy le toca pago' : 'Pago pendiente'} · ${$$(toca.reduce((t, x) => t + x.saldo, 0))}</div>` : ''}
+    ${sol.length ? boton('tab', `📩 ${sol.length} ${sol.length === 1 ? 'solicitud' : 'solicitudes'}`, 'cam').replace('<button', '<button class="av"') : ''}
+    ${canje.length ? boton('tab', '☕ Canje por entregar', 'cam').replace('<button', '<button class="av"') : ''}
+    ${c.faltas.length ? `<div class="av">⚠️ ${c.faltas.map(x => `${x.tipo === 'penal' ? 'Penalización' : 'Retardo'} ${diaCorto(x.fecha)}`).join(' · ')}</div>` : ''}
+    ${c.sancion ? `<div class="av">🔴 Sanción hasta el ${diaCorto(c.hasta)}</div>` : ''}
+    <div class="bts"><button class="pri" data-a="pagarYa" data-v="${r.id}">Pagar</button>${boton('copiarPago', 'Copiar pago', r.id)}${f?.CLABE ? boton('copiarClabe', 'Copiar CLABE', f.Ficha) : ''}${boton('falta', '+ Falta', r.id)}</div>
+    <div class="con">🔒 PIN <b>${esc(r.pin)}</b></div>
+    ${f ? contacto(f, acumuladas) : `<div class="con">${acumuladas}<br>Sin ficha todavía.</div>`}
+    <div class="mini">${f ? mini('emergencia', '🚑 Emergencia', f.Ficha) + mini('cuenta', '🏦 Cuenta', f.Ficha) : ''}${docs}${mini('pagos', '💵 Pagos', r.id)}${mini('ajustes', '⚙️ Ajustes', r.id)}</div></details>`;
+}
+function fichasNuevas() {
+  const l = S.fichas.filter(f => !f.Persona || !S.personas.some(p => p.id === f.Persona));
+  return l.length ? `<h2>Fichas por confirmar (${l.length})</h2>` + l.map(f => `<details class="per" data-id="n${f.Ficha}" ${abiertos.has('n' + f.Ficha) ? 'open' : ''}><summary><b>${esc(f.Nombre)}</b><span class="est pen">● pendiente</span></summary>
+    <p>${boton('ligarFicha', 'Confirmar quién es', f.Ficha)} <button class="lapiz" data-a="corregirFicha" data-v="${f.Ficha}" aria-label="Corregir datos">✏️</button></p>${contacto(f)}
+    <div class="mini">${mini('emergencia', '🚑 Emergencia', f.Ficha)}${mini('cuenta', '🏦 Cuenta', f.Ficha)}</div></details>`).join('') : '';
+}
+function miPerfil() {
+  const {cuenta: c, pago: p, cobros, ficha: f} = S.mi;
+  const ultimo = S.turnos.filter(t => t.persona === S.yo && t.fecha >= S.act && t.fecha < S.prox).map(t => t.fecha).sort().pop();
+  const aviso = cobros.length ? boton('tab', '💵 Ya puedes solicitar tu cobro', 'act').replace('<button', '<button class="av hoyp"')
+    : p.pagado && p.saldo <= 0 ? '<div class="av">✅ Semana pagada</div>'
+    : ultimo ? `<div class="av">💵 Tu pago: ${diaCorto(ultimo)}, tu último turno</div>` : '';
+  return `<div class="tarjeta"><p><span class="yo" style="background:${color(S.yo)}">${esc(nombre(S.yo))}</span>${marca(S.yo)}${f ? '<button class="lapiz" data-a="cambio" data-v="Celular" aria-label="Pedir un cambio">✏️</button>' : ''}</p>
+    ${tres([p.base + p.extra + ' h', 'esta semana'], [$$(p.monto), 'llevas ganado'], [Math.min(c.horas, 40) + '/40', 'beneficio'])}
+    ${c.horas >= 40 ? boton('canjear', '☕ Canjear bebida y platillo').replace('<button', '<button class="av hoyp"') : ''}${aviso}
+    ${c.faltas.map(x => `<div class="av">${x.tipo === 'penal' ? '🔶 Penalización' : '⚠️ Retardo'} · ${diaCorto(x.fecha)}${x.motivo ? ': ' + esc(x.motivo) : ''}</div>`).join('')}
+    ${c.sancion ? `<div class="av">🔴 Sanción vigente hasta ${diaCorto(c.hasta)}: tus siguientes 5 turnos no suman para tu beneficio y no hay bonos.</div>` : ''}
+    <div class="bts">${boton('tab', '📅 Disponibilidad', 'dis')}${boton('tab', `📩 Mis solicitudes${S.solicitudes.length ? ` (${S.solicitudes.length})` : ''}`, 'cam')}</div>
+    ${f ? contacto(f) : '<div class="con">Tus datos aparecen cuando gerencia una tu ficha.</div>'}
+    <div class="mini">${f ? mini('miEmergencia', '🚑 Emergencia', '') + mini('miCuenta', '🏦 Mi cuenta', '') : ''}${mini('miPin', '🔒 PIN', '')}${mini('salir', 'Cerrar sesión', '')}</div></div>`;
+}
+
+// Mensaje de pago: horas de cada día (con las extras ya sumadas) y la cuenta
+function mensajePago(quien, p) {
+  const dias = [0, 1, 2, 3, 4, 5, 6].map(i => mas(p.sem, i)), fin = dias[6];
+  const mes = f => corta(f).split(' de ')[1].slice(0, 3);
+  const de = +p.sem.slice(8) + (mes(p.sem) === mes(fin) ? '' : ' ' + mes(p.sem));
+  const lineas = dias.map((f, i) => {
+    const ts = p.turnos.filter(t => t.fecha === f);
+    return `${DIAS[i].slice(0, 3)}: ${ts.reduce((s, t) => s + t.base + t.extra, 0)} h${ts.some(t => t.festivo && t.base) ? ' (festivo)' : ''}`;
+  });
+  // Horas agrupadas por precio: las de festivo valen el triple (las extras no)
+  const precios = new Map();
+  const suma = (horas, precio, festivo) => { if (!horas) return; const k = precio + (festivo ? 'f' : ''), x = precios.get(k) || {horas: 0, precio, festivo}; x.horas += horas; precios.set(k, x); };
+  p.turnos.forEach(t => { suma(t.base, t.festivo ? t.tarifa * 3 : t.tarifa, t.festivo); suma(t.extra, t.tarifa, false); });
+  const cuentas = [...precios.values()].sort((a, b) => a.festivo - b.festivo || a.precio - b.precio)
+    .map(x => `${x.horas}${x.festivo ? ' festivo' : ''} × ${$$(x.precio)} = ${$$(x.horas * x.precio)}`);
+  return [`Hola, ${quien}. Tu pago del ${de} al ${+fin.slice(8)} ${mes(fin)}:`, '', ...lineas, '', `Total: ${p.base + p.extra} horas`, ...cuentas,
+    ...(cuentas.length > 1 ? [`Total a pagar: ${$$(p.monto)}`] : [])].join('\n');
+}
+const BTN_SOL = '<button class="fab" data-a="solicitud">+ Solicitud</button>';
+const vistas = {
+  dis: () => miDisponibilidad(),
+  info: () => (S.admin ? texto(INFO_ADMIN) + `<p>${boton('info', 'Editar texto del equipo')} ${boton('miPin', 'Cambiar mi PIN')}</p><h2>Días festivos ★</h2><p>${S.festivos.slice().sort().filter(f => f >= S.hoy).map(diaCorto).join(', ')}</p><p>${boton('festivo', 'Agregar o quitar festivo')}</p>` : '') + texto(S.info || INFO_BASE),
+  act: () => (S.admin ? '' : avisoFaltas() + tarjetaCobro() + miSemana()) + semanas() + (S.admin ? '' : BTN_SOL),
+  prox: () => `<p>${boton('copiar', 'Reiniciar con la actual')} ${boton('refrescar', '↻ Actualizar')}</p>` + tabla('Jos', S.prox, true) + `<div class="corte"></div><div class="vol">${tabla('Volcán', S.prox, true)}</div>` + quienPuede(S.prox) + general(S.prox),
+  mio: () => miPerfil() + BTN_SOL,
+  cam: () => `<h1>${S.admin ? 'Avisos' : 'Mis solicitudes'}</h1>` + (S.admin ? pendientes().map(x => `<p><b>${esc(nombre(x.persona))}: disponibilidad permanente</b><br>${esc(x.nota)}</p>${resumenDias(x)}<p>${boton('apro', 'Aprobar', x.id)} ${boton('nega', 'Rechazar', x.id)}</p>`).join('') : '') + (S.admin ? porPagar().map(pagoHTML).join('') : '') + (S.solicitudes.map(solicitudHTML).join('') || (S.admin ? (porPagar().length || pendientes().length ? '' : '<p>No hay avisos.</p>') : '<p>No hay solicitudes.</p>')),
+  res: () => {
+    const esBaja = r => !S.personas.find(p => p.id === r.id).activo, bajas = S.resumen.filter(esBaja);
+    return `<h1>Equipo</h1>` + fichasNuevas() + `<p><small>💰 por pagar hoy o atrasado, 📩 solicitud, ☕ canje, 🔴 sanción</small></p>` + S.resumen.filter(r => !esBaja(r)).map(tarjeta).join('') + `<p>${boton('alta', 'Agregar persona')}</p>` +
+      (bajas.length ? `<details data-id="historial" ${abiertos.has('historial') ? 'open' : ''}><summary><b>Historial (${bajas.length})</b>${bajas.some(r => debe(r).length) ? ' 💰' : ''}</summary>${bajas.map(tarjeta).join('')}</details>` : '');
+  }
+};
+
+function editar(t) {
+  pedir(t.id ? 'Editar turno' : 'Nuevo turno', [['persona', 'Barista', activos(), t.persona], ['entrada', 'Entrada', 'time', t.entrada], ['salida', 'Salida', 'time', t.salida], ['real', 'Salida real (solo si cambió)', 'time', t.real]],
+    d => {
+      const n = {...t, ...d, id: t.id || 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)};
+      if (!(n.entrada < n.salida)) return alert('Revisa las horas.');
+      const x = S.turnos.find(x => x.id !== n.id && x.persona === n.persona && x.fecha === n.fecha && n.entrada < x.salida && n.salida > x.entrada);
+      if (x) return alert('Turno cruzado: ya está en ' + x.local + ' de ' + x.entrada + ' a ' + x.salida + ' ese día.');
+      poner(n.id, n);
+      if (fuera(n.persona, n.fecha, n.entrada, n.salida)) alert('Ojo: ' + nombre(n.persona) + ' no está disponible en ese horario.');
+    },
+    `<p class="pl">${['08:00-16:00','13:00-21:00','14:00-22:00','16:00-21:00','16:00-22:00'].map(x => `<button type="button" data-a="plantilla" data-v="${x}">${x.split('-').map(hr).join('-')}h</button>`).join('')}${t.id ? boton('borrar', '🗑️', t.id).replace('<button', '<button type="button" aria-label="Borrar turno"') : ''}</p><p id="inf"></p>`, 'Listo');
+  const s = $('#dl [name=persona]'), ver = () => { const d = disponible(s.value, t.fecha); $('#inf').textContent = info(s.value, t.fecha < S.prox ? S.act : S.prox) + (d === null ? '' : '. Ese día: ' + (d ? 'disponible ' + verDisp(d) : 'no puede')); };
+  const marcar = () => [...s.options].forEach(o => { o.textContent = semaforo(o.value, t.fecha, $('#dl [name=entrada]').value, $('#dl [name=salida]').value) + nombre(o.value); });
+  $('#dl form').oninput = marcar; $('#dl form').addEventListener('click', () => setTimeout(marcar));
+  s.onchange = ver; ver(); marcar();
+  $('#inf').insertAdjacentHTML('afterend', '<p><small>🟢 puede, 🟡 no puede.</small></p>');
+}
+
+const clic = {
+  quien: v => { elegido = gente.find(p => p.id === v); clave = ''; teclado(); if (elegido.invitado) { previo = pedirInvitado(v); previo.catch(() => { previo = null; }); } },
+  // Entra solo: con el cuarto número, o con el 0 si es invitado
+  tecla: k => {
+    if (ocupado) return;
+    clave = k === '⌫' ? clave.slice(0, -1) : (clave + k).slice(0, 4); teclado();
+    if (elegido.invitado) { if (k === '0') entrarInvitado(elegido.id); else if (clave.length === 4) { clave = ''; teclado(); } }
+    else if (clave.length === 4) ingresar(clave);
+  },
+  volver: () => entrar(),
+  tab: v => { tab = v; pintar(); },
+  refrescar: () => hacer('ver'),
+  miPin: () => pedir('Cambiar mi PIN', [['pin', 'PIN nuevo (4 números)', 'password', ''], ['otra', 'Repítelo', 'password', '']], async d => {
+    if (d.pin !== d.otra) return alert('No coinciden.');
+    if (await hacer('cambiarPin', {pin: d.pin})) { yo.pin = d.pin; try { localStorage.jos = JSON.stringify(yo); } catch {} if (window.pines) window.pines[yo.id] = d.pin; alert('PIN cambiado.'); }
+  }),
+  nuevoPin: v => pedir('Nuevo PIN para ' + nombre(v), [['pin', 'PIN (4 números)', 'text', '']], async d => { if (await hacer('reiniciarPin', {...d, persona: v})) { if (window.pines) window.pines[v] = d.pin; alert('Listo. Díselo en persona.'); } }),
+  salir: () => { try { delete localStorage.jos; } catch {} yo = null; gente = []; entrar(); },
+  publicar: v => pend.size ? alert('Primero toca Guardar.') : hacer('publicar', {lunes: v}),
+  copiar: () => pend.size ? alert('Primero toca Guardar o Descartar.') : confirm('Se reemplaza el borrador con la semana actual. ¿Seguir?') && hacer('copiar'),
+  enlaces: async () => {
+    estadoEnvio('Cargando…', 'tapa');
+    try { S = await api('enlaces'); estadoEnvio(''); } catch (e) { estadoEnvio(''); return alert(e.message); }
+    const {token} = S.enlaces, app = location.origin + location.pathname;
+    const f = (t, url) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0"><span>${t}</span>${boton('copiaLink', 'Copiar', url)}</div>`;
+    ventana('🔗 Links', f('General', app + '?m=inicio') + f('Invitado', app + '?m=invitado') + f('Gerencia sin PIN<br><small>solo en tu teléfono</small>', app + '#g=' + token) + `<p style="text-align:right"><button class="liga" style="font-size:12px" data-a="anulaLink">Anular el de gerencia</button></p>`);
+  },
+  copiaLink: async v => { try { await navigator.clipboard.writeText(v); estadoEnvio('Copiado', 'nota', 1500); } catch { prompt('Copia el enlace:', v); } },
+  anulaLink: async () => { if (confirm('El enlace de gerencia dejará de funcionar. ¿Seguir?') && await hacer('anularEnlace')) alert('Enlace anulado.'); },
+  info: () => pedir('Texto del equipo', [['texto', 'Las líneas con # son títulos', 'textarea', S.info || INFO_BASE]], d => hacer('info', d)),
+  festivo: () => pedir('Agregar o quitar festivo', [['fecha', 'Fecha', 'date', '']], d => d.fecha && confirm((S.festivos.includes(d.fecha) ? '¿Quitar ' : '¿Agregar ') + diaCorto(d.fecha) + '?') && hacer('festivo', d)),
+  cobrar: v => hacer('cobrar', {sem: v}),
+  ajuste: v => pedir('Pedir ajuste', [['motivo', '¿Qué hay que ajustar?', 'textarea', '']], d => hacer('cobrar', {...d, sem: v, ajuste: true}), '', 'Enviar'),
+  aprobarCobro: v => pedir('Aprobar cobro', [['respuesta', 'Aclaración (opcional)', 'textarea', '']], d => hacer('aprobarCobro', {...d, id: v}), '', 'Aprobar'),
+  nuevo: v => { const [local, fecha] = v.split('|'); editar({local, fecha, entrada: '08:00', salida: '16:00', real: ''}); },
+  turno: v => editar(S.turnos.find(t => t.id === v)),
+  plantilla: v => { const [a, b] = v.split('-'); $('#dl [name=entrada]').value = a; $('#dl [name=salida]').value = b; },
+  borrar: v => { $('#dl').close(); poner(v, null); },
+  enviarPend: () => hacer('lote', {cambios: [...pend]}),
+  descartar: () => { if (confirm('¿Descartar los cambios sin guardar?')) { pend.clear(); guardarPend(); pintar(); } },
+  pedir: v => solicitud(v),
+  solicitud: () => solicitud(),
+  penal: v => pedir('Penalización', [['fecha', 'Fecha', 'date', new Date().toLocaleDateString('sv-SE')], ['motivo', 'Motivo', 'text', '']], d => hacer('penal', {...d, persona: v})),
+  dispo: v => formDisp(v),
+  apro: v => hacer('aprobar', {id: v, ok: true}),
+  nega: v => hacer('aprobar', {id: v, ok: false}),
+  si: async v => {
+    const s = S.solicitudes.find(s => s.id === v);
+    await hacer('resolver', {id: v, ok: true});
+    if (s.tipo === 'cambio' && !s.cubre) { const t = S.turnos.find(t => t.id === s.turno); if (t) editar(t); }
+  },
+  no: v => hacer('resolver', {id: v, ok: false}),
+  canjear: () => pedir('Canjear', [['que', 'Qué bebida y platillo', 'text', '']], d => d.que && hacer('canjear', d)),
+  ligarFicha: v => {
+    const f = S.fichas.find(f => f.Ficha === v), libres = S.resumen.map(r => r.id).filter(id => S.personas.find(p => p.id === id).activo && !S.fichas.some(f => f.Persona === id));
+    pedir('¿Quién es ' + f['Nombre completo'] + '?', [['persona', 'En la app es', [['', 'Elige…'], ...libres.map(id => [id, nombre(id)]), ['nueva', 'Persona nueva: ' + f['Nombre']]], ''],
+      ['usarNombre', 'Nombre que se mostrará', [['si', f['Nombre'] + ' (como pidió)'], ['no', 'Dejar el que ya tiene']], 'si']],
+      d => d.persona && hacer('ligarFicha', {...d, ficha: v}), '', 'Confirmar');
+  },
+  separarFicha: v => confirm('¿Separar esta ficha de la persona? No se borra nada.') && hacer('separarFicha', {ficha: v}),
+  revisarFicha: v => hacer('revisarFicha', {ficha: v}),
+  corregirFicha: v => {
+    const f = S.fichas.find(f => f.Ficha === v), campos = [...CONTACTO, ...SALUD].filter(c => c in f).concat(CUENTA);
+    pedir('Corregir un dato', [['campo', 'Dato', campos.map(c => [c, nombreDato(c)]), campos[0]], ['valor', 'Valor correcto', 'text', f[campos[0]]]],
+      d => hacer('editarFicha', {...d, ficha: v}), f.Persona ? `<p data-pop><button type="button" data-a="separarFicha" data-v="${v}">No es esta persona</button></p>` : '');
+    $('#dl [name=campo]').onchange = e => { $('#dl [name=valor]').value = f[e.target.value] || ''; };
+  },
+  emergencia: v => { const f = S.fichas.find(f => f.Ficha === v); ventana('Emergencia · ' + f.Nombre, salud(f)); },
+  cuenta: v => { const f = S.fichas.find(f => f.Ficha === v); ventana('Cuenta para transferencias', cuentaHTML(f) + (f.CLABE ? `<p>${boton('copiarClabe', 'Copiar CLABE', v)}</p>` : '')); },
+  copiarClabe: v => navigator.clipboard.writeText(S.fichas.find(f => f.Ficha === v).CLABE).then(() => alert('CLABE copiada.')),
+  miEmergencia: () => ventana('Mis contactos de emergencia', salud(S.mi.ficha) + `<p>${boton('cambio', 'Pedir un cambio', 'C1 celular')}</p>`),
+  miCuenta: () => ventana('Cuenta para transferencias', cuentaHTML(S.mi.ficha) + `<p>${boton('cambio', 'Pedir un cambio', 'CLABE')}</p>`),
+  cambio: v => pedir('Pedir un cambio', [['campo', '¿Qué dato?', Object.keys(S.mi.ficha).map(c => [c, nombreDato(c)]), v], ['valor', 'Dato nuevo', 'text', '']],
+    d => d.valor.trim() ? hacer('pedirCambio', d) : alert('Escribe el dato nuevo.'), '<p><small>Gerencia lo revisa antes de cambiarlo.</small></p>', 'Enviar'),
+  pagarYa: v => { const d = debe(fila(v)); if (!d.length) return alert('No hay saldo por pagar.'); d.length === 1 ? clic.pagar(v + '|' + d[0].sem) : clic.pagos(v); },
+  copiarPago: v => {
+    const r = fila(v), l = debe(r).length ? debe(r) : r.pagos.filter(p => p.monto || p.pagado);
+    if (!l.length) return alert('Todavía no hay pago que copiar.');
+    l.length === 1 ? clic.copia(v + '|' + l[0].sem) : clic.pagos(v);
+  },
+  pagos: v => {
+    const r = fila(v), l = r.pagos.filter(p => p.monto || p.pagado).map(p => `<div class="f"><span>${corto(p.sem)}<br>Pendiente ${$$(p.saldo)}</span><span>${boton('pagar', 'Pagar', v + '|' + p.sem)} ${boton('copia', 'Copiar', v + '|' + p.sem)} ${boton('corregir', 'Corregir', v + '|' + p.sem)}</span></div>`).join('');
+    ventana('Pagos de ' + nombre(v), l + `<h2>Anteriores</h2>${historialHTML(r.historial)}<p>${boton('otro', 'Otro pago (aguinaldo, bono…)', v)}</p>`);
+  },
+  falta: v => {
+    const c = fila(v).cuenta;
+    ventana('Faltas de ' + nombre(v), `<p>${boton('retardo', 'Retardo', v)} ${boton('penal', 'Penalización', v)}</p><p>${c.retardos} retardos, ${c.penal} penalizaciones</p><p><small>${c.motivos.concat(c.canjes).map(esc).join('<br>')}</small></p>`);
+  },
+  ajustes: v => ventana('Ajustes de ' + nombre(v), `<p>${boton('nuevoPin', 'Nuevo PIN', v)} ${boton('color', 'Color', v)} ${boton('baja', S.personas.find(p => p.id === v).activo ? 'Dar de baja' : 'Reactivar', v)}</p>`),
+  color: v => pedir('Color de ' + nombre(v), [['color', 'Color', COLORES, color(v)]], d => hacer('color', {...d, id: v})),
+  alta: () => pedir('Agregar persona', [['nombre', 'Nombre', 'text', ''], ['pin', 'PIN (vacío: se crea solo)', 'text', ''], ['ingreso', 'Fecha de ingreso', 'date', '']], d => hacer('alta', d)),
+  baja: v => confirm('¿Cambiar el estado de esta persona?') && hacer('baja', {id: v}),
+  retardo: v => pedir('Registrar retardo (más de 5 min)', [['fecha', 'Fecha', 'date', new Date().toLocaleDateString('sv-SE')]], d => hacer('retardo', {...d, persona: v})),
+  pagar: v => { const [persona, sem] = v.split('|'); pedir('Marcar como pagado', [], d => hacer('pagar', {...d, persona, sem}), `<details><summary>+ Agregar extra</summary>${camposExtra()}</details>`, 'Pagado'); },
+  otro: v => pedir('Otro pago', [], d => hacer('otroPago', {...d, persona: v}), camposExtra()),
+  corregir: v => {
+    if (pend.size) return alert('Primero toca Guardar o Descartar.');
+    const [persona, sem] = v.split('|');
+    const p = S.solicitudes.find(s => s.tipo === 'cobro' && s.persona === persona && s.turno === sem)?.p || S.resumen.find(r => r.id === persona).pagos.find(x => x.sem === sem);
+    if (!p.turnos.length) return alert('No hay turnos esa semana.');
+    pedir('Corregir horas', [['i', 'Turno', p.turnos.map((t, i) => [String(i), `${diaCorto(t.fecha)}, ${hr(t.entrada)}-${hr(t.salida)}`]), '0'], ['entrada', 'Entrada', 'time', p.turnos[0].entrada], ['salida', 'Salida real', 'time', p.turnos[0].salida]], d => {
+      if (!(d.entrada < d.salida)) return alert('Revisa las horas.');
+      const t = p.turnos[d.i].raw;
+      hacer('guardar', {...t, entrada: d.entrada, real: d.salida === t.salida ? '' : d.salida});
+    });
+    $('#dl [name=i]').onchange = e => { const t = p.turnos[e.target.value]; $('#dl [name=entrada]').value = t.entrada; $('#dl [name=salida]').value = t.salida; };
+  },
+  copia: v => {
+    const [id, sem] = v.split('|'), p = S.resumen.find(r => r.id === id).pagos.find(p => p.sem === sem);
+    navigator.clipboard.writeText(mensajePago(nombre(id), p)).then(() => alert('Mensaje copiado.'));
+  }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]');
+  if (!b) return;
+  if (b.closest('#dl [data-pop]') && b.dataset.a !== 'copiaLink') $('#dl').close();
+  clic[b.dataset.a](b.dataset.v);
+});
+
+const abiertos = new Set();
+document.addEventListener('toggle', e => { const id = e.target.dataset?.id; if (id) e.target.open ? abiertos.add(id) : abiertos.delete(id); }, true);
+function pintar() {
+  if (S.invitado) {
+    $('#pend').hidden = true; $('#nav').innerHTML = '';
+    $('#m').innerHTML = `<h1>Horarios</h1>${semanas()}<p>${boton('salir', 'Salir')}</p><p><small>Actualizado ${S.hora}</small></p>`;
+    return;
+  }
+  if (S.admin) {
+    S.orig = S.orig || S.turnos;
+    S.turnos = S.orig.filter(t => !pend.has(t.id)).concat([...pend.values()].filter(Boolean));
+  }
+  $('#pend').hidden = !(S.admin && pend.size);
+  $('#pend').innerHTML = `<span>${pend.size} ${pend.size === 1 ? 'cambio' : 'cambios'} sin guardar</span><button class="ok" data-a="enviarPend">Guardar</button><button data-a="descartar">Descartar</button>`;
+  const tabs = [['act', 'Horarios'], ...(S.admin ? [['prox', 'Borrador']] : []), ...(S.admin ? [['cam', 'Avisos' + (S.solicitudes.length + pendientes().length + porPagar().length ? ` (${S.solicitudes.length + pendientes().length + porPagar().length})` : '')], ['res', 'Equipo']] : [['mio', 'Perfil']]), ['info', 'ℹ️']];
+  if (!tabs.some(t => t[0] === tab) && !(!S.admin && ['dis', 'cam'].includes(tab))) tab = 'act';
+  $('#nav').innerHTML = tabs.map(([k, t]) => `<button class="${k === tab || (k === 'mio' && ['dis', 'cam'].includes(tab) && !S.admin) ? 'on' : ''}" data-a="tab" data-v="${k}">${t}</button>`).join('');
+  $('#m').innerHTML = vistas[tab]() + (S.admin ? `<p>${boton('salir', 'Cerrar sesión')}</p>` + (tab === 'res' ? `<p style="text-align:right;margin:0"><button class="liga" style="font-size:12px" data-a="enlaces">🔗 Links</button></p>` : '') : '') + `<p><small>Actualizado ${S.hora}</small></p>`;
+}
+// Links: ?m=inicio, ?m=invitado y #g=clave (gerencia sin contraseña; la sesión queda guardada como con el PIN)
+async function arrancar(donde) {
+  const m = donde.parameter?.m, g = /^g=(L[0-9a-f]+)$/.exec(donde.hash || '')?.[1];
+  if (g) {
+    yo = {enlace: g}; estadoEnvio('Entrando…', 'tapa');
+    try { S = await api('ver'); try { localStorage.jos = JSON.stringify(yo); } catch {} estadoEnvio(''); return pintar(); }
+    catch (e) { yo = null; estadoEnvio(''); alert(e.message); return entrar(); }
+  }
+  if (m === 'inicio') { yo = null; return entrar(); }
+  if (m === 'invitado') {
+    try { gente = (await api('nombres')).nombres; const inv = gente.find(p => p.invitado); if (inv) return entrarInvitado(inv.id); } catch {}
+    yo = null; return entrar();
+  }
+  if (yo?.id && !yo.pin) return entrarInvitado(yo.id);
+  yo ? api('ver').then(r => { S = r; pintar(); }).catch(entrar) : entrar();
+}
+arrancar({parameter: Object.fromEntries(new URLSearchParams(location.search)), hash: location.hash.slice(1)});
+</script></body></html>
