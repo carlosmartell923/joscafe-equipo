@@ -422,18 +422,22 @@ const cuentaHTML = f => f.CLABE || f.Banco || f.Titular ? CUENTA.map(c => `<div 
 const fichaDe = id => S.fichas.find(f => f.Persona === id);
 const fila = id => S.resumen.find(r => r.id === id);
 const debe = r => r.pagos.filter(p => p.saldo > 0);
+// Anomalías de los cortes: el mismo aviso en Avisos y en la ficha de la persona
+const avisoCorte = x => `<div class="av">🔔 ${x.persona ? 'Aclaración pendiente · corte' : 'Corte'} ${diaCorto(x.fecha)}<br>${esc(x.texto)}<br><button data-a="atenderAviso" data-v="${esc(x.id)}">Atendido</button></div>`;
 function tarjeta(r) {
   const p = S.personas.find(p => p.id === r.id), f = fichaDe(r.id), avisos = S.solicitudes.filter(s => s.persona === r.id);
   const sem = r.pagos.find(x => x.sem === S.act), d = debe(r), total = d.reduce((t, x) => t + x.saldo, 0);
   const toca = d.filter(x => r.toca.includes(x.sem)), hoyToca = toca.some(x => x.turnos.some(t => t.fecha === S.hoy));
   const c = r.cuenta, sol = avisos.filter(s => s.tipo !== 'canje'), canje = avisos.filter(s => s.tipo === 'canje');
-  const iconos = marcaDetalle(r.id) + (toca.length ? ' 💰' : '') + (sol.length ? ' 📩' : '') + (canje.length ? ' ☕' : '') + (c.sancion ? ' 🔴' : '');
+  const aclarar = (S.avisos || []).filter(x => x.persona === p.nombre);
+  const iconos = marcaDetalle(r.id) + (aclarar.length ? ' 🔔' : '') + (toca.length ? ' 💰' : '') + (sol.length ? ' 📩' : '') + (canje.length ? ' ☕' : '') + (c.sancion ? ' 🔴' : '');
   const estado = !f ? '' : f.Revisado ? '<span class="est ok" title="Confirmada">✓</span>' : '<span class="est pen">● pendiente</span>';
   const docs = f && /^https:\/\/drive\.google\.com\//.test(f.Documentos) ? `<a href="${esc(f.Documentos)}" target="_blank" rel="noopener">📎 Documentos</a>` : '';
   const acumuladas = `⏱️ ${c.total} h acumuladas`;
   return `<details class="per" data-id="${r.id}" ${abiertos.has(r.id) ? 'open' : ''}><summary><span class="yo" style="background:${color(r.id)}">${esc(p.nombre)}</span>${iconos}${p.activo ? '' : ' (baja)'}${estado}</summary>
     ${f ? `<p>${f.Revisado ? '' : boton('revisarFicha', '✓ Ya revisé sus datos', f.Ficha) + ' '}<button class="lapiz" data-a="corregirFicha" data-v="${f.Ficha}" aria-label="Corregir datos">✏️</button></p>` : ''}
     ${tres([(sem ? sem.base + sem.extra : 0) + ' h', 'esta semana'], [$$(total), 'por pagar'], [Math.min(c.horas, 40) + '/40', 'beneficio'])}
+    ${aclarar.map(avisoCorte).join('')}
     ${toca.length ? `<div class="av hoyp">💵 ${hoyToca ? 'Hoy le toca pago' : 'Pago pendiente'} · ${$$(toca.reduce((t, x) => t + x.saldo, 0))}</div>` : ''}
     ${sol.length ? boton('tab', `📩 ${sol.length} ${sol.length === 1 ? 'solicitud' : 'solicitudes'}`, 'cam').replace('<button', '<button class="av"') : ''}
     ${canje.length ? boton('tab', '☕ Canje por entregar', 'cam').replace('<button', '<button class="av"') : ''}
@@ -491,7 +495,7 @@ const vistas = {
   act: () => (S.admin ? '' : avisoFaltas() + tarjetaCobro() + miSemana()) + semanas() + (S.admin ? '' : BTN_SOL),
   prox: () => `<p>${boton('copiar', 'Reiniciar con la actual')} ${boton('refrescar', '↻ Actualizar')}</p>` + tabla('Jos', S.prox, true) + `<div class="corte"></div><div class="vol">${tabla('Volcán', S.prox, true)}</div>` + quienPuede(S.prox) + general(S.prox),
   mio: () => miPerfil() + BTN_SOL,
-  cam: () => `<h1>${S.admin ? 'Avisos' : 'Mis solicitudes'}</h1>` + (S.admin ? pendientes().map(x => `<p><b>${esc(nombre(x.persona))}: disponibilidad permanente</b><br>${esc(x.nota)}</p>${resumenDias(x)}<p>${boton('apro', 'Aprobar', x.id)} ${boton('nega', 'Rechazar', x.id)}</p>`).join('') : '') + (S.admin ? porPagar().map(pagoHTML).join('') : '') + (S.solicitudes.map(solicitudHTML).join('') || (S.admin ? (porPagar().length || pendientes().length ? '' : '<p>No hay avisos.</p>') : '<p>No hay solicitudes.</p>')),
+  cam: () => `<h1>${S.admin ? 'Avisos' : 'Mis solicitudes'}</h1>` + (S.admin ? pendientes().map(x => `<p><b>${esc(nombre(x.persona))}: disponibilidad permanente</b><br>${esc(x.nota)}</p>${resumenDias(x)}<p>${boton('apro', 'Aprobar', x.id)} ${boton('nega', 'Rechazar', x.id)}</p>`).join('') : '') + (S.admin ? (S.avisos || []).map(avisoCorte).join('') + porPagar().map(pagoHTML).join('') : '') + (S.solicitudes.map(solicitudHTML).join('') || (S.admin ? (porPagar().length || pendientes().length || (S.avisos || []).length ? '' : '<p>No hay avisos.</p>') : '<p>No hay solicitudes.</p>')),
   res: () => {
     const lista = S.resumen.filter(r => !esInvitado(S.personas.find(p => p.id === r.id))), esBaja = r => !S.personas.find(p => p.id === r.id).activo, bajas = lista.filter(esBaja);
     return `<h1>Equipo</h1>` + fichasNuevas() + `<p><small>💰 por pagar hoy o atrasado, 📩 solicitud, ☕ canje, 🔴 sanción</small></p>` + lista.filter(r => !esBaja(r)).map(tarjeta).join('') + `<p>${boton('alta', 'Agregar persona')}</p>` +
@@ -518,6 +522,7 @@ function editar(t) {
 }
 
 const clic = {
+  atenderAviso: v => hacer('atenderAviso', {id: v}),
   quien: v => { elegido = gente.find(p => p.id === v); clave = ''; teclado(); if (elegido.invitado) { previo = pedirInvitado(v); previo.catch(() => { previo = null; }); } },
   // Entra solo: con el cuarto número, o con el 0 si es invitado
   tecla: k => {
@@ -650,7 +655,7 @@ function pintar() {
   }
   $('#pend').hidden = !(S.admin && pend.size);
   $('#pend').innerHTML = `<span>${pend.size} ${pend.size === 1 ? 'cambio' : 'cambios'} sin guardar</span><button class="ok" data-a="enviarPend">Guardar</button><button data-a="descartar">Descartar</button>`;
-  const tabs = [['act', 'Horarios'], ...(S.admin ? [['prox', 'Borrador']] : []), ...(S.admin ? [['cam', 'Avisos' + (S.solicitudes.length + pendientes().length + porPagar().length ? ` (${S.solicitudes.length + pendientes().length + porPagar().length})` : '')], ['res', 'Equipo']] : [['mio', 'Perfil']]), ['info', 'ℹ️']];
+  const tabs = [['act', 'Horarios'], ...(S.admin ? [['prox', 'Borrador']] : []), ...(S.admin ? [['cam', 'Avisos' + (S.solicitudes.length + pendientes().length + porPagar().length + (S.avisos || []).length ? ` (${S.solicitudes.length + pendientes().length + porPagar().length + (S.avisos || []).length})` : '')], ['res', 'Equipo']] : [['mio', 'Perfil']]), ['info', 'ℹ️']];
   if (!tabs.some(t => t[0] === tab) && !(!S.admin && ['dis', 'cam'].includes(tab))) tab = 'act';
   $('#nav').innerHTML = tabs.map(([k, t]) => `<button class="${k === tab || (k === 'mio' && ['dis', 'cam'].includes(tab) && !S.admin) ? 'on' : ''}" data-a="tab" data-v="${k}">${t}</button>`).join('');
   $('#m').innerHTML = vistas[tab]() + (S.admin ? `<p>${boton('salir', 'Cerrar sesión')}</p>` + (tab === 'res' ? `<p style="text-align:right;margin:0"><button class="liga" style="font-size:12px" data-a="enlaces">🔗 Links</button></p>` : '') : '') + `<p><small>Actualizado ${S.hora}</small></p>`;
