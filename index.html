@@ -67,6 +67,10 @@ textarea[name=texto]{height:50vh}
 .puntos{font-size:30px;letter-spacing:12px;margin-bottom:8px;min-height:44px}.teclas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.teclas button{height:min(56px,8vh);font-size:22px;border-radius:12px;touch-action:manipulation}
 .pinp .ancho{margin-top:12px;height:50px;border-radius:12px}.liga{border:0;background:none;text-decoration:underline}
 .hueco{display:block;width:100%;height:30px;border:0;border-radius:6px;background:#8883;margin:2px 0}.ini button.hueco{height:56px;background:#8883}
+nav .der{margin-left:auto;font-size:1.25rem;position:relative}nav .der~.der{margin-left:0}
+.globo{position:absolute;top:0;right:-4px;background:#d93a2b;color:#fff;border-radius:9px;font-size:11px;line-height:18px;min-width:18px;font-weight:700}
+.seg{display:flex;gap:8px;margin:8px 0}.seg button{flex:3}.seg button+button{flex:2;font-size:.82rem}.seg .on{background:#1f4d3a;color:#fff;font-weight:700}
+.resumen{margin-bottom:12px;background:#8882;border-radius:12px;padding:10px 14px;white-space:pre-line;line-height:1.5}
 </style></head><body>
 <nav id="nav"></nav><main id="m">Cargando…</main><dialog id="dl"></dialog><div id="est" hidden></div><div id="pend" hidden></div>
 <script>
@@ -340,6 +344,7 @@ function solicitud(turno) {
     ver1('entrada', tipo.value === 'ajuste'); ver1('salida', tipo.value === 'ajuste');
     $('#dl [name=motivo]').parentElement.firstChild.textContent = {cambio: 'Justificación', ajuste: 'Motivo', 'aclaración': '¿Qué quieres aclarar?', 'plática': '¿Sobre qué tema?', otro: 'Descríbelo'}[tipo.value];
   };
+  tipo.addEventListener('change', e => { if (tipo.value === 'ajuste') { e.stopImmediatePropagation(); $('#dl').onclose = null; $('#dl').close(); ajuste(); } });
   const sel = $('#dl [name=turno]'), horas = () => {
     const t = S.turnos.find(t => t.id === sel.value);
     if (t) { $('#dl [name=entrada]').value = t.entrada; $('#dl [name=salida]').value = t.real || t.salida; }
@@ -366,7 +371,7 @@ En casos de fuerza mayor nos apoyamos como equipo.
 3. Espera la confirmación.
 # Pago
 Tu último día de la semana, solicita tu cobro en Horarios.
-Revísalo y, si algo no cuadra, pide ajuste.
+Revísalo y, si algo no cuadra, solicita un ajuste.
 Hora extra: desde 45 minutos después de tu turno.
 # Retardos y penalizaciones
 Retardo: más de 5 minutos.
@@ -440,14 +445,66 @@ function tarjetaCobro() {
     const s = S.solicitudes.find(s => s.tipo === 'cobro' && s.turno === p.sem && s.estado !== 'pagado');
     if (s) return `<div class="cobro"><b>${s.estado === 'aprobado' ? 'Cobro aprobado ✅' : 'Cobro solicitado ✅'}</b><p>${resumenCobro(p)}</p>${s.motivo ? `<small>Pediste ajuste: ${esc(s.motivo)}</small><br>` : ''}${s.respuesta ? `<small>Gerencia: ${esc(s.respuesta)}</small>` : ''}</div>`;
     return `<div class="cobro"><b>${p.turnos.some(t => t.fecha === S.hoy) ? 'Hoy te toca tu cobro' : 'Tienes un cobro pendiente'}</b>${semanaCobro(p)}
-      <p>${boton('cobrar', 'Solicitar cobro', p.sem)} ${boton('ajuste', 'Pedir ajuste', p.sem)}</p></div>`;
+      <p>${ajusteAbierto(p.sem) ? '<b>Ajuste enviado, en espera ⏳</b><br>' : boton('cobrar', 'Solicitar cobro', p.sem) + ' '}${boton('ajuste', 'Solicitar ajuste', p.sem)}</p></div>`;
   }).join('');
+}
+const diaC = f => ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][new Date(f + 'T12:00:00Z').getUTCDay()] + ' ' + +f.slice(8);
+const rangoH = (a, b) => `${hr(a)}-${hr(b)}h`, iconoL = l => l === 'Volcán' ? '🌋' : '🐟';
+const fechaDe = s => s.turno.startsWith('+|') ? s.turno.split('|')[1] : s.t?.fecha;
+const ajusteAbierto = sem => S.solicitudes.some(s => { const f = s.tipo === 'ajuste' && s.persona === S.yo && s.estado === 'pendiente' && fechaDe(s); return !!f && f >= sem && f < mas(sem, 7); });
+// Ventana con "‹ Atrás" y "Enviar"
+function confirmar(titulo, html, listo) {
+  pedir(titulo, [], listo, html, 'Enviar');
+  const no = $('#dl [value=no]'); no.textContent = '‹ Atrás'; no.parentElement.insertBefore(no, $('#dl [value=ok]'));
+}
+function pedirCobro(sem) {
+  const p = S.mi.cobros.find(p => p.sem === sem);
+  const texto = `<b>💰 ${esc(nombre(S.yo))}: ${new Set(p.turnos.map(t => t.fecha)).size} días, ${hCobro(p)} h, $${p.saldo}</b>\n` + p.turnos.map(t => `${diaC(t.fecha)} ${rangoH(t.entrada, t.salida)}${t.festivo ? ' ★' : ''}`).join('\n');
+  confirmar('Solicitar cobro', `<p><small>Resumen</small></p><div class="resumen">${texto}</div>`, () => hacer('cobrar', {sem}));
+}
+function ajuste(sem) {
+  sem = sem || S.act;
+  const cobro = S.mi.cobros.find(p => p.sem === sem);
+  const mios = (cobro ? cobro.turnos.map(t => t.raw) : S.turnos.filter(t => t.persona === S.yo && t.fecha >= sem && t.fecha < mas(sem, 7)))
+    .slice().sort((a, b) => (a.fecha + a.entrada).localeCompare(b.fecha + b.entrada));
+  const dias = [...Array(7)].map((_, i) => mas(sem, i));
+  confirmar('Solicitar ajuste', `<label>Qué día<select name="turno">${mios.map(t => `<option value="${t.id}">${diaC(t.fecha)}, ${rangoH(t.entrada, t.real || t.salida)}</option>`).join('')}<option value="+">➕ Agregar un turno</option></select></label>
+    <div class="seg"><button type="button" class="on" data-modo="horas">Cambiar horas</button><button type="button" data-modo="quitar">Quitar turno</button></div>
+    <input type="hidden" name="modo" value="horas">
+    <label data-n>Día<select name="fecha">${dias.map(f => `<option value="${f}" ${f === S.hoy ? 'selected' : ''}>${diaC(f)}</option>`).join('')}</select></label>
+    <label data-n>Lugar<select name="local"><option value="Jos">🐟 Jos</option><option value="Volcán">🌋 Volcán</option></select></label>
+    <label data-h>Entrada<input name="entrada" type="time"></label><label data-h>Salida<input name="salida" type="time"></label>
+    <label>Motivo (opcional)<input name="motivo" type="text"></label>
+    <p><small>Resumen</small></p><div class="resumen" id="res"></div>`,
+    d => { if (d.turno === '+') d.modo = 'nuevo'; if (d.modo !== 'quitar' && !(d.entrada < d.salida)) return alert('Revisa las horas.'); hacer('ajustar', d); });
+  const f = $('#dl form'), c = f.elements;
+  const ver = () => {
+    const nuevo = c.turno.value === '+', modo = nuevo ? 'nuevo' : c.modo.value, t = mios.find(t => t.id === c.turno.value);
+    f.querySelector('.seg').hidden = nuevo;
+    f.querySelectorAll('[data-n]').forEach(x => { x.hidden = !nuevo; });
+    f.querySelectorAll('[data-h]').forEach(x => { x.hidden = modo === 'quitar'; });
+    f.querySelectorAll('[data-modo]').forEach(x => x.classList.toggle('on', x.dataset.modo === c.modo.value));
+    const nuevas = c.entrada.value && c.salida.value ? rangoH(c.entrada.value, c.salida.value) : '…';
+    $('#res').innerHTML = `<b>🕐 ${esc(nombre(S.yo))}: ${modo === 'nuevo' ? 'agregar turno' : modo === 'quitar' ? 'quitar turno' : 'ajuste'}</b>\n` +
+      (modo === 'nuevo' ? `${diaC(c.fecha.value)} ${iconoL(c.local.value)} ${nuevas}` : modo === 'quitar' ? `${diaC(t.fecha)} ${iconoL(t.local)} ${rangoH(t.entrada, t.real || t.salida)}` : `${diaC(t.fecha)}: ${rangoH(t.entrada, t.real || t.salida)} → ${nuevas}`) +
+      (c.motivo.value.trim() ? '\n' + esc(c.motivo.value.trim()) : '');
+  };
+  const horas = () => { const t = mios.find(t => t.id === c.turno.value); c.entrada.value = t ? t.entrada : ''; c.salida.value = t ? t.real || t.salida : ''; };
+  c.turno.onchange = () => { horas(); ver(); };
+  f.querySelectorAll('[data-modo]').forEach(x => { x.onclick = () => { c.modo.value = x.dataset.modo; ver(); }; });
+  f.oninput = ver; horas(); ver();
 }
 function solicitudHTML(s) {
   const quien = `<b>${esc(nombre(s.persona))}: ${esc(s.tipo === 'cobro' ? 'cobro' : tipoDe(s.tipo))}</b>`, estado = S.admin ? '' : `<br><b>${s.estado === 'pendiente' ? 'Guardada. Gerencia aún no responde' : s.estado}</b>`;
   if (s.tipo === 'cobro') return `<div class="cobro">${quien}${semanaCobro(s.p)}${s.motivo ? `<p>Pide ajuste: ${esc(s.motivo)}</p>` : ''}${estado}
     ${S.admin ? `<p>${boton('corregir', 'Corregir horas', s.persona + '|' + s.turno)} ${s.estado === 'aprobado' ? 'Aprobado.' : boton('aprobarCobro', 'Aprobar', s.id)} ${boton('pagar', 'Marcar pagado', s.persona + '|' + s.turno)}</p>` : ''}</div>`;
   const cambio = s.tipo === 'cambio' ? `<br>${s.t ? `${diaCorto(s.t.fecha)}, ${hr(s.t.entrada)}-${hr(s.t.salida)}` : 'Turno borrado'}. ${s.cubre ? 'Cubre ' + esc(nombre(s.cubre)) : 'Sin quien cubra'}` : '';
+  if (s.tipo === 'ajuste' && (s.respuesta === 'quitar' || s.turno.startsWith('+|'))) {
+    const [, fecha, local] = s.turno.split('|'), [a, b] = String(s.respuesta).split('-');
+    const que = s.respuesta === 'quitar' ? 'Quitar turno<br>' + (s.t ? `${diaCorto(s.t.fecha)}, ${iconoL(s.t.local)} ${rangoH(s.t.entrada, s.t.real || s.t.salida)}` : 'Turno borrado')
+      : `Agregar turno<br>${diaCorto(fecha)}, ${iconoL(local)} ${rangoH(a, b)}`;
+    return `<div class="f"><span>${quien}<br>${que}${estado}</span>${S.admin ? `<span>${boton('si', 'Aceptar', s.id)} ${boton('no', 'Rechazar', s.id)}</span>` : ''}</div>`;
+  }
   if (s.tipo === 'ajuste') {
     const [e, f] = String(s.respuesta).split('-'), nuevo = `${hr(e)}-${hr(f)}`, m = x => +x.slice(0, 2) * 60 + +x.slice(3);
     const dif = s.t ? Math.round((m(f) - m(e) - m(s.t.real || s.t.salida) + m(s.t.entrada)) / 6) / 10 : 0;
@@ -517,10 +574,15 @@ function fichasNuevas() {
     <p>${boton('ligarFicha', 'Confirmar quién es', f.Ficha)} <button class="lapiz" data-a="corregirFicha" data-v="${f.Ficha}" aria-label="Corregir datos">✏️</button></p>${contacto(f)}
     <div class="mini">${mini('emergencia', '🚑 Emergencia', f.Ficha)}${mini('cuenta', '🏦 Cuenta', f.Ficha)}</div></details>`).join('') : '';
 }
+// Cosas que le tocan a cada quien: cobro por pedir, canje y faltas o sanción sin ver
+const vistos = () => { try { return JSON.parse(localStorage.josVisto || '[]'); } catch { return []; } };
+const llavesAviso = () => [...S.mi.cuenta.faltas.map(x => S.yo + x.tipo + x.fecha), ...(S.mi.cuenta.sancion ? [S.yo + 's' + S.mi.cuenta.hasta] : [])];
+const porPedir = () => S.mi.cobros.filter(p => !S.solicitudes.some(s => s.tipo === 'cobro' && s.turno === p.sem && s.estado !== 'pagado'));
+const cuantos = () => porPedir().length + (S.mi.cuenta.horas >= 40 ? 1 : 0) + llavesAviso().filter(k => !vistos().includes(k)).length;
 function miPerfil() {
   const {cuenta: c, pago: p, cobros, ficha: f} = S.mi;
   const ultimo = S.turnos.filter(t => t.persona === S.yo && t.fecha >= S.act && t.fecha < S.prox).map(t => t.fecha).sort().pop();
-  const aviso = cobros.length ? boton('tab', '💵 Ya puedes solicitar tu cobro', 'act').replace('<button', '<button class="av hoyp"')
+  const aviso = porPedir().length ? boton('tab', '💰 Ya puedes solicitar tu cobro', 'act').replace('<button', '<button class="av hoyp"')
     : p.pagado && p.saldo <= 0 ? '<div class="av">✅ Semana pagada</div>'
     : ultimo ? `<div class="av">💵 Tu pago: ${diaCorto(ultimo)}, tu último turno</div>` : '';
   return `<div class="tarjeta"><p><span class="yo" style="background:${color(S.yo)}">${esc(nombre(S.yo))}</span>${marca(S.yo)}${f ? '<button class="lapiz" data-a="cambio" data-v="Celular" aria-label="Pedir un cambio">✏️</button>' : ''}</p>
@@ -616,8 +678,8 @@ const clic = {
   anulaLink: async () => { if (confirm('El enlace de gerencia dejará de funcionar. ¿Seguir?') && await hacer('anularEnlace')) alert('Enlace anulado.'); },
   info: () => pedir('Texto del equipo', [['texto', 'Las líneas con # son títulos', 'textarea', S.info || INFO_BASE]], d => hacer('info', d)),
   festivo: () => pedir('Agregar o quitar festivo', [['fecha', 'Fecha', 'date', '']], d => d.fecha && confirm((S.festivos.includes(d.fecha) ? '¿Quitar ' : '¿Agregar ') + diaCorto(d.fecha) + '?') && hacer('festivo', d)),
-  cobrar: v => hacer('cobrar', {sem: v}),
-  ajuste: v => pedir('Pedir ajuste', [['motivo', '¿Qué hay que ajustar?', 'textarea', '']], d => hacer('cobrar', {...d, sem: v, ajuste: true}), '', 'Enviar'),
+  cobrar: v => pedirCobro(v),
+  ajuste: v => ajuste(v),
   aprobarCobro: v => pedir('Aprobar cobro', [['respuesta', 'Aclaración (opcional)', 'textarea', '']], d => hacer('aprobarCobro', {...d, id: v}), '', 'Aprobar'),
   nuevo: v => { const [local, fecha] = v.split('|'); editar({local, fecha, entrada: '08:00', salida: '16:00', real: ''}); },
   turno: v => editar(S.turnos.find(t => t.id === v)),
@@ -724,7 +786,11 @@ function pintar() {
   $('#pend').innerHTML = `<span>${pend.size} ${pend.size === 1 ? 'cambio' : 'cambios'} sin guardar</span><button class="ok" data-a="enviarPend">Guardar</button><button data-a="descartar">Descartar</button>`;
   const tabs = [['act', 'Horarios'], ...(S.admin ? [['prox', 'Borrador']] : []), ...(S.admin ? [['cam', 'Avisos' + (S.solicitudes.length + pendientes().length + porPagar().length + (S.avisos || []).length ? ` (${S.solicitudes.length + pendientes().length + porPagar().length + (S.avisos || []).length})` : '')], ['res', 'Equipo']] : [['mio', 'Perfil']]), ['info', 'ℹ️']];
   if (!tabs.some(t => t[0] === tab) && !(!S.admin && ['dis', 'cam'].includes(tab))) tab = 'act';
-  $('#nav').innerHTML = tabs.map(([k, t]) => `<button class="${k === tab || (k === 'mio' && ['dis', 'cam'].includes(tab) && !S.admin) ? 'on' : ''}" data-a="tab" data-v="${k}">${t}</button>`).join('');
+  if (!S.admin && tab === 'mio') try { localStorage.josVisto = JSON.stringify([...new Set([...vistos(), ...llavesAviso()])].slice(-40)); } catch {}
+  $('#nav').innerHTML = tabs.map(([k, t]) => {
+    const on = k === tab || (k === 'mio' && ['dis', 'cam'].includes(tab) && !S.admin), der = !S.admin && ['mio', 'info'].includes(k), n = der && k === 'mio' ? cuantos() : 0;
+    return `<button class="${on ? 'on' : ''}${der ? ' der' : ''}" data-a="tab" data-v="${k}" aria-label="${k === 'mio' ? 'Perfil' : k === 'info' ? 'Información' : t}">${der && k === 'mio' ? '👤' : t}${n ? `<b class="globo">${n}</b>` : ''}</button>`;
+  }).join('');
   $('#m').innerHTML = vistas[tab]() + (S.admin ? `<p>${boton('salir', 'Cerrar sesión')}</p>` + (tab === 'res' ? `<p style="text-align:right;margin:0"><button class="liga" style="font-size:12px" data-a="enlaces">🔗 Links</button></p>` : '') : '') + `<p><small>Actualizado ${S.hora}</small></p>`;
 }
 // Links: ?m=inicio, ?m=invitado y #g=clave (gerencia sin contraseña; la sesión queda guardada como con el PIN)
