@@ -66,6 +66,7 @@ textarea[name=texto]{height:50vh}
 .pinp{max-width:300px;margin:auto;text-align:center;padding-top:12px}.pinp p{margin:8px 0}.quien{display:inline-block;padding:8px 32px;border-radius:12px;color:#111;font-weight:700;font-size:1.25rem}
 .puntos{font-size:30px;letter-spacing:12px;margin-bottom:8px;min-height:44px}.teclas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.teclas button{height:min(56px,8vh);font-size:22px;border-radius:12px;touch-action:manipulation}
 .pinp .ancho{margin-top:12px;height:50px;border-radius:12px}.liga{border:0;background:none;text-decoration:underline}
+.hueco{display:block;width:100%;height:30px;border:0;border-radius:6px;background:#8883;margin:2px 0}.ini button.hueco{height:56px;background:#8883}
 </style></head><body>
 <nav id="nav"></nav><main id="m">Cargando…</main><dialog id="dl"></dialog><div id="est" hidden></div><div id="pend" hidden></div>
 <script>
@@ -110,15 +111,36 @@ function leerCopia() {
 const borrarCopia = () => { try { delete localStorage.josCopia; } catch {} };
 // Mientras "viejo" es true se ve la copia: se puede mirar, no cambiar nada
 let viejo = false;
-async function abrir() {
+async function abrir(quien) {
   const copia = leerCopia();
-  if (!copia) { S = await api('ver'); return pintar(); }
-  S = copia; viejo = true; pintar(); estadoEnvio('Actualizando…', 'nota');
+  if (!copia) {
+    esqueleto(quien || gentePrevia().find(p => p.id === yo.id) || {admin: true});
+    try { S = await api('ver'); } finally { estadoEnvio(''); }
+    return pintar();
+  }
+  S = copia; viejo = true; pintar(); estadoEnvio('Cargando…', 'nota');
   return refrescar();
 }
+// Sin copia: la pantalla sale de una vez, con los huecos en gris, mientras llegan los horarios
+function esqueleto(p) {
+  const hoy = new Date().toLocaleDateString('en-CA'), act = mas(hoy, -((new Date(hoy + 'T12:00:00Z').getUTCDay() + 6) % 7));
+  const barista = !p.admin && !p.invitado;
+  S = {yo: p.id, admin: false, hoy, act, prox: mas(act, 7), publicadas: [act, mas(act, 7)], festivos: [], info: '', personas: barista ? [{...p, activo: true}] : [],
+    turnos: [], solicitudes: [], disp: [], avisos: [], fichas: [], resumen: [], mi: {cuenta: {horas: 0, total: 0, faltas: [], motivos: [], canjes: []}, pago: {turnos: []}, cobros: []}};
+  $('#pend').hidden = true;
+  $('#nav').innerHTML = '<button class="on">Horarios</button>';
+  $('#m').innerHTML = barista ? vistas.act() : '<h1>Horarios</h1>' + semanas();
+  $('#m').querySelectorAll('[data-a]').forEach(x => x.remove());
+  const filas = [...$('#m').querySelectorAll('.g')].filter(g => !g.querySelector('b'));
+  filas.forEach((g, n) => [...g.children].forEach((c, i) => { if ((barista && !n) || (i + n) % 3 === 0) c.innerHTML = '<i class="hueco"></i>'; }));
+  S = null; // nada de esto son datos
+  estadoEnvio('Cargando…', 'nota');
+}
 async function refrescar() {
-  try { const n = await api('ver'); S = n; viejo = false; estadoEnvio(''); pintar(); }
+  const de = llave();
+  try { const n = await api('ver'); if (llave() !== de) return; S = n; viejo = false; estadoEnvio(''); pintar(); }
   catch (e) {
+    if (llave() !== de) return;
     if (!e.red) { viejo = false; borrarCopia(); estadoEnvio(''); throw e; }
     estadoEnvio(`Sin conexión · datos de las ${S.hora} <button data-a="reintentar">Reintentar</button>`, 'nota');
   }
@@ -172,15 +194,29 @@ document.addEventListener('visibilitychange', async () => {
 let gente = [], elegido = null, clave = '';
 const titulo = () => { $('#nav').innerHTML = '<div class="tit">Equipo 🐟 🌋</div>'; $('#pend').hidden = true; };
 const tono = p => p.color || COLORES[p.i % 12][0];
+function pintarNombres() {
+  titulo();
+  const equipo = gente.filter(p => !p.admin && !p.invitado), arriba = Math.ceil(equipo.length / 4) * 2;
+  const b = (p, clase = '', estilo = `background:${tono(p)}`) => `<button class="${clase}" style="${estilo}" data-a="quien" data-v="${p.id}">${esc(p.nombre)}</button>`;
+  $('#m').innerHTML = `<div class="ini">${equipo.slice(0, arriba).map(p => b(p)).join('')}${gente.filter(p => p.invitado).map(p => b(p, 'inv', '')).join('')}${equipo.slice(arriba).map(p => b(p)).join('')}${gente.filter(p => p.admin).map(p => b(p, 'ger', '')).join('')}</div>`;
+}
+const gentePrevia = () => { try { return JSON.parse(localStorage.josGente || '[]'); } catch { return []; } };
+async function pedirNombres() {
+  const n = (await api('nombres')).nombres;
+  try { localStorage.josGente = JSON.stringify(n); } catch {}
+  return n;
+}
 async function entrar() {
-  elegido = null;
-  try {
-    if (!gente.length) gente = (await api('nombres')).nombres;
-    titulo();
-    const equipo = gente.filter(p => !p.admin && !p.invitado), arriba = Math.ceil(equipo.length / 4) * 2;
-    const b = (p, clase = '', estilo = `background:${tono(p)}`) => `<button class="${clase}" style="${estilo}" data-a="quien" data-v="${p.id}">${esc(p.nombre)}</button>`;
-    $('#m').innerHTML = `<div class="ini">${equipo.slice(0, arriba).map(p => b(p)).join('')}${gente.filter(p => p.invitado).map(p => b(p, 'inv', '')).join('')}${equipo.slice(arriba).map(p => b(p)).join('')}${gente.filter(p => p.admin).map(p => b(p, 'ger', '')).join('')}</div>`;
-  } catch { $('#m').textContent = 'No se pudo conectar. Revisa tu internet y vuelve a abrir.'; }
+  elegido = null; viejo = false;
+  if (!gente.length) gente = gentePrevia();
+  if (gente.length) {
+    pintarNombres(); const antes = JSON.stringify(gente);
+    pedirNombres().then(n => { if (JSON.stringify(n) === antes) return; gente = n; if (!elegido && $('#m .ini')) pintarNombres(); }).catch(() => {});
+    return;
+  }
+  titulo(); $('#m').innerHTML = `<div class="ini">${'<button class="hueco" disabled></button>'.repeat(8)}</div>`; estadoEnvio('Cargando…', 'nota');
+  try { gente = await pedirNombres(); estadoEnvio(''); pintarNombres(); }
+  catch { estadoEnvio(''); $('#m').textContent = 'No se pudo conectar. Revisa tu internet y vuelve a abrir.'; }
 }
 function teclado() {
   titulo();
@@ -198,19 +234,19 @@ async function entrarInvitado(id) {
   yo = {id, pin: ''}; try { localStorage.jos = JSON.stringify(yo); } catch {}
   elegido = null; tab = 'act';
   let copia = null; try { copia = JSON.parse(localStorage.josInv || 'null'); } catch {}
-  if (copia && copia.yo === id) { S = copia; pintar(); }
-  else estadoEnvio('Entrando…', 'tapa');
+  if (copia && copia.yo === id) { S = copia; pintar(); estadoEnvio('Cargando…', 'nota'); }
+  else esqueleto({invitado: true});
   try { const r = await esperado; if (yo?.id === id) { S = r; estadoEnvio(''); pintar(); } }
   catch { estadoEnvio(''); if (!(copia && copia.yo === id)) { yo = null; alert('Sin conexión. Intenta otra vez.'); entrar(); } }
 }
 async function ingresar(pin) {
   if (ocupado) return;
-  ocupado = true; estadoEnvio('Entrando…', 'tapa');
-  yo = {id: elegido.id, pin};
-  try {
-    S = await api('ver'); try { localStorage.jos = JSON.stringify(yo); } catch {}
-    elegido = null; tab = 'act'; estadoEnvio(''); pintar();
-  } catch (e) { yo = null; clave = ''; estadoEnvio(''); alert(e.message); teclado(); }
+  const p = elegido;
+  yo = {id: p.id, pin}; elegido = null; tab = 'act'; ocupado = true;
+  const listo = abrir(p);
+  if (leerCopia()) ocupado = false;
+  try { await listo; try { localStorage.jos = JSON.stringify(yo); } catch {} }
+  catch (e) { yo = null; elegido = p; clave = ''; teclado(); alert(e.message); }
   finally { ocupado = false; }
 }
 document.addEventListener('keydown', e => {
@@ -566,7 +602,7 @@ const clic = {
     if (await hacer('cambiarPin', {pin: d.pin})) { yo.pin = d.pin; try { localStorage.jos = JSON.stringify(yo); } catch {} if (window.pines) window.pines[yo.id] = d.pin; alert('PIN cambiado.'); }
   }),
   nuevoPin: v => pedir('Nuevo PIN para ' + nombre(v), [['pin', 'PIN (4 números)', 'text', '']], async d => { if (await hacer('reiniciarPin', {...d, persona: v})) { if (window.pines) window.pines[v] = d.pin; alert('Listo. Díselo en persona.'); } }),
-  salir: () => { borrarCopia(); try { delete localStorage.jos; } catch {} yo = null; gente = []; entrar(); },
+  salir: () => { viejo = false; estadoEnvio(''); borrarCopia(); try { delete localStorage.jos; } catch {} yo = null; gente = []; entrar(); },
   publicar: v => pend.size ? alert('Primero toca Guardar.') : hacer('publicar', {lunes: v}),
   copiar: () => pend.size ? alert('Primero toca Guardar o Descartar.') : confirm('Se reemplaza el borrador con la semana actual. ¿Seguir?') && hacer('copiar'),
   enlaces: async () => {
@@ -665,7 +701,7 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]');
   if (!b) return;
   if (viejo) {
-    if (b.dataset.a === 'reintentar') { estadoEnvio('Actualizando…', 'nota'); refrescar().catch(entrar); return; }
+    if (b.dataset.a === 'reintentar') { estadoEnvio('Cargando…', 'nota'); refrescar().catch(entrar); return; }
     if (b.dataset.a !== 'salir' && !(b.dataset.a === 'tab' && ['act', 'prox', 'info'].includes(b.dataset.v))) return;
   }
   if (b.closest('#dl [data-pop]') && b.dataset.a !== 'copiaLink') $('#dl').close();
@@ -695,13 +731,13 @@ function pintar() {
 async function arrancar(donde) {
   const m = donde.parameter?.m, g = /^g=(L[0-9a-f]+)$/.exec(donde.hash || '')?.[1];
   if (g) {
-    yo = {enlace: g}; if (!leerCopia()) estadoEnvio('Entrando…', 'tapa');
-    try { try { localStorage.jos = JSON.stringify(yo); } catch {} await abrir(); if (!viejo) estadoEnvio(''); return; }
+    yo = {enlace: g};
+    try { try { localStorage.jos = JSON.stringify(yo); } catch {} await abrir({admin: true}); return; }
     catch (e) { yo = null; try { delete localStorage.jos; } catch {} estadoEnvio(''); alert(e.message); return entrar(); }
   }
   if (m === 'inicio') { yo = null; return entrar(); }
   if (m === 'invitado') {
-    try { gente = (await api('nombres')).nombres; const inv = gente.find(p => p.invitado); if (inv) return entrarInvitado(inv.id); } catch {}
+    try { gente = gentePrevia(); if (!gente.some(p => p.invitado)) gente = await pedirNombres(); const inv = gente.find(p => p.invitado); if (inv) return entrarInvitado(inv.id); } catch {}
     yo = null; return entrar();
   }
   if (yo?.id && !yo.pin) return entrarInvitado(yo.id);
